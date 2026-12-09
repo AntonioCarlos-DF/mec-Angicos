@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import participation from '../content/participation.json';
-import { eventTitle } from '../content/pages';
-import { loadRegistrationAvailability, registerParticipant, RegistrationError, type Availability, type Receipt } from '../lib/registration-client';
+import groups from '../content/groups.json';
+import { loadRegistrationAvailability, registerParticipant, RegistrationError, type Availability, type Receipt, type GtChoices } from '../lib/registration-client';
 
 export default function RegistrationForm() {
   const [availability, setAvailability] = useState<Availability | null>(null);
@@ -11,6 +11,7 @@ export default function RegistrationForm() {
   const [serviceError, setServiceError] = useState(false);
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [name, setName] = useState('');
+  const [gtChoices, setGtChoices] = useState(['', '', '']);
   const requestId = useRef('');
   const success = useRef<HTMLDivElement>(null);
   const controller = useRef<AbortController | null>(null);
@@ -45,7 +46,7 @@ export default function RegistrationForm() {
     if (pending || !availability?.open) return;
     const form = new FormData(e.currentTarget);
     requestId.current ||= crypto.randomUUID();
-    const payload = { fullName: String(form.get('fullName') || ''), email: String(form.get('email') || ''), institution: String(form.get('institution') || ''), consent: form.get('consent') === 'on', requestId: requestId.current };
+    const payload = { fullName: String(form.get('fullName') || ''), email: String(form.get('email') || ''), gtChoices: gtChoices.map(Number) as GtChoices, consent: form.get('consent') === 'on', requestId: requestId.current };
     setPending(true);
     setError('');
     try {
@@ -60,23 +61,12 @@ export default function RegistrationForm() {
     finally { setPending(false); }
   }
 
-  function downloadReceipt() {
-    if (!receipt) return;
-    const status = receipt.status === 'waitlisted'
-      ? `Inscrição na fila de espera\nPosição na fila de espera: ${receipt.waitlistPosition}\nA participação depende da liberação de vaga e da confirmação pela organização.`
-      : 'Inscrição confirmada · Vaga garantida';
-    const text = `${eventTitle}\n\n${status}\nParticipante: ${name}\nProtocolo: ${receipt.protocol}\nData de envio: ${new Date(receipt.createdAt).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo' })}\n\nEvento: 17 a 19 de dezembro de 2026 · Angicos/RN\n`;
-    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-    const link = document.createElement('a');
-    link.href = url; link.download = 'comprovante-inscricao-angicos.txt'; link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
   if (receipt) return <div className="registration-receipt" tabIndex={-1} ref={success}>
     <span className="eyebrow red">{receipt.status === 'waitlisted' ? 'FILA DE ESPERA' : 'INSCRIÇÃO CONFIRMADA'}</span>
     <h2>{receipt.status === 'waitlisted' ? `Você está na fila de espera, ${name}.` : `Nos encontramos em Angicos, ${name}.`}</h2>
     {receipt.status === 'waitlisted' ? <><p><strong>Posição na fila de espera: {receipt.waitlistPosition}</strong></p><p>As {participation.capacity} vagas foram preenchidas. Sua inscrição na fila de espera foi registrada; a participação depende da liberação de vaga e da confirmação pela organização.</p></> : <p>Sua vaga está confirmada.</p>}
-    <p>Guarde o protocolo abaixo e baixe seu comprovante.</p><p className="receipt-protocol"><strong>Protocolo</strong><span>{receipt.protocol}</span></p><button className="button button-red" type="button" onClick={downloadReceipt}>Baixar comprovante</button>
+    <p>O comprovante da sua inscrição será enviado para o e-mail informado. Confira também a pasta de spam e guarde o protocolo abaixo.</p><p className="receipt-protocol"><strong>Protocolo</strong><span>{receipt.protocol}</span></p>
+    <p><strong>Suas preferências de GT</strong></p><ol>{receipt.gtChoices.map(gt => <li key={gt}>GT {gt} — {groups.find(group => group.number === gt)?.title}</li>)}</ol>
   </div>;
 
   return <div className="registration-panel">
@@ -86,7 +76,13 @@ export default function RegistrationForm() {
         <legend className="sr-only">Dados para inscrição</legend>
         <label>Nome completo <span aria-hidden="true">*</span><input name="fullName" autoComplete="name" required minLength={3} maxLength={160} /></label>
         <label>E-mail <span aria-hidden="true">*</span><input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-        <label>Instituição, organização ou coletivo <span className="optional">(opcional)</span><input name="institution" autoComplete="organization" maxLength={200} /></label>
+        {['GT que quer participar (1ª opção)', 'Segunda opção de GT', 'Terceira opção de GT'].map((label, index) => <label key={label}>{label} <span aria-hidden="true">*</span>
+          <select name={`gtChoice${index + 1}`} required value={gtChoices[index]} onChange={event => setGtChoices(previous => previous.map((value, position) => position === index ? event.target.value : value))}>
+            <option value="">Selecione um GT</option>
+            {groups.map(group => <option key={group.number} value={group.number} disabled={gtChoices.some((value, position) => position !== index && value === String(group.number))}>GT {group.number} — {group.title}</option>)}
+          </select>
+        </label>)}
+        <p className="form-note">Escolha três GTs diferentes, em ordem de preferência.</p>
         <label className="consent-field"><input type="checkbox" name="consent" required /><span>Concordo com o uso dos dados informados pela organização para gerenciar minha inscrição e participação neste evento.</span></label>
         <p className="form-note">Os campos com * são obrigatórios. Uma inscrição por e-mail. As primeiras {participation.capacity} inscrições recebem vaga confirmada; as seguintes entram na fila de espera. Confira sua situação após o envio.</p>
         <button type="submit" className="button button-red">{pending ? 'Enviando inscrição…' : availability?.remaining === 0 ? 'Entrar na fila de espera' : 'Fazer inscrição'}</button>

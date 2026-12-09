@@ -2,7 +2,7 @@
 
 Registro preparado em **08/12/2026**, com base nas decisões desta conversa e nos arquivos do projeto. Antes de atuar, confira o estado atual dos arquivos e do Supabase: este documento registra a situação na data acima, não substitui a verificação do ambiente.
 
-**Atualização após a retomada, em 08/12/2026 (America/Sao_Paulo):** as migrações foram aplicadas e verificadas no Supabase. A regra atual é **100 vagas confirmadas e fila de espera após o preenchimento**, autorizada pelo usuário e registrada na seção 13. As seções anteriores preservam o histórico. A publicação na Vercel continua pendente.
+**Atualização em 09/12/2026 (America/Sao_Paulo):** as quatro migrações foram aplicadas e verificadas no Supabase. A regra atual é **100 vagas confirmadas e fila de espera**, com nome, e-mail e três preferências de GT obrigatórias. O envio local de e-mails foi implementado a pedido do usuário, com remetente `eventossecadi@mec.gov.br` confirmado pelo usuário; ainda depende da chave administrativa local. A seção 14 registra o estado atual; as anteriores preservam o histórico. A URL informada pelo usuário é `https://seminario-angicos.vercel.app/`; o frontend atualizado ainda precisa ser publicado.
 
 ## 1. Objetivo e diretórios
 
@@ -341,3 +341,54 @@ Em 08/12/2026, o usuário autorizou manter 100 inscrições com vaga e permitir 
 - `npm run supabase:check` passou com a chave publicável existente, sem expor seu valor, e confirmou a fila habilitada.
 - RLS continua habilitado, sem acesso direto de `anon` e `authenticated` à tabela; as RPCs mantêm `search_path` vazio e concessões explícitas. Advisors de desempenho sem ocorrências; segurança manteve apenas os avisos já explicados na seção 12, incluindo [execução pública intencional das RPCs](https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable).
 - **Vercel permanece pendente:** nenhum deploy foi realizado. Publicar o build atualizado com as variáveis já documentadas e conferir o formulário no endereço público.
+
+## 14. Atualização de 09/12/2026: GTs obrigatórios e envio local de e-mails
+
+O usuário solicitou cinco campos obrigatórios: nome completo, e-mail, GT desejado, segunda opção e terceira opção. Depois autorizou replicar o envio de e-mails do H2E para rodar no seu próprio PC. Confirmou a URL `https://seminario-angicos.vercel.app/` e, em seguida, confirmou `eventossecadi@mec.gov.br` como remetente de Angicos.
+
+### Formulário e banco
+
+- A instituição opcional foi retirada do formulário. As três opções são listas com os 12 GTs de Angicos, sem repetição entre as preferências. Nome, e-mail, três GTs e consentimento são obrigatórios. As opções aparecem na tela final e no comprovante.
+- Aplicada `site/supabase/migrations/20261209121616_angicos_registration_gt_preferences.sql`, registrada remotamente como `angicos_registration_gt_preferences`, versão `20261209123407` (UTC).
+- `gt_first`, `gt_second` e `gt_third` armazenam os números de 1 a 12, distintos e obrigatórios nas novas inscrições. A RPC usa os parâmetros `p_full_name`, `p_email`, `p_gt_first`, `p_gt_second`, `p_gt_third`, `p_consent` e `p_request_id`, e devolve também `gtChoices` em ordem de preferência. Mudança de preferências com o mesmo identificador é rejeitada. A assinatura antiga sem GTs foi removida.
+- A migração preserva inscrições históricas sem inventar opções: apenas as linhas anteriores recebem `gt_choices_required=false`; o padrão para novos registros é `true`. `institution` permanece no banco somente para preservar dados anteriores.
+- As preferências não fazem distribuição automática de participantes nem reserva de vagas por GT. A regra geral continua sendo 100 confirmados e fila de espera.
+
+### E-mails no PC
+
+- Aplicada `site/supabase/migrations/20261209121902_angicos_registration_email_delivery.sql`, registrada remotamente como `angicos_registration_email_delivery`, versão `20261209123410` (UTC).
+- Adicionadas colunas de controle de envio e índice para pendências. O processo local consulta apenas `angicos_registrations`, com chave administrativa. RLS e bloqueio de acesso direto público continuam ativos.
+- Implementação em `site/scripts/send-mec-confirmations.mjs` e `site/scripts/email/`. A referência técnica foi o script local SMTP do H2E; não foi restaurado seu servidor HTTP. Não foram copiadas credenciais, remetente ou conteúdo do outro evento.
+- Node.js 24+ consulta o Supabase e Python 3 usa o relay `relaysistemas.mec.gov.br:25`. O perfil local segue a configuração encontrada no H2E: `MEC_RELAY_TLS=off`, sem STARTTLS. A checagem inicial em `auto` encontrou certificado autoassinado. Para TLS validado, usar `required` e a CA institucional em `MEC_RELAY_CA_FILE`.
+- A conexão e SMTP NOOP passaram no perfil local. Nenhum e-mail foi enviado e não foi comprovada a autorização de retransmissão para o futuro remetente.
+- `.env.email.local` foi criado neste PC, ignorado pelo Git e com permissões 0600. Contém a URL confirmada, o perfil do relay e o remetente/resposta `eventossecadi@mec.gov.br`, com a chave administrativa ainda pendente. O modelo compartilhável é `site/.env.email.example`. Não copiar a chave administrativa para variáveis `VITE_*`, Git ou Vercel.
+- **Pendências para enviar:** preencher `SUPABASE_SECRET_KEY` localmente e confirmar a autorização de retransmissão para `eventossecadi@mec.gov.br`. `REGISTRATION_EMAIL_FROM` já está configurado como `Seminário Angicos <eventossecadi@mec.gov.br>` e `REGISTRATION_EMAIL_REPLY_TO` usa o mesmo endereço, conforme a confirmação do usuário. A chave publicável já existente não permite ler a lista de destinatários.
+- `npm run email:preview` gera as duas prévias em `site/.data/`. `npm run registrations:mec:check` verifica a conexão sem enviar. Depois de configurar, `npm run registrations:mec:once` envia um lote; `npm run registrations:mec:watch` consulta a cada 30 segundos enquanto o PC/terminal estiverem ativos. `Ctrl+C` encerra. É possível filtrar com `-- --email=destinatario@exemplo.com`.
+- Os e-mails distinguem confirmação e espera, mostram protocolo, posição quando aplicável, preferências e links do site. A assinatura PNG é renderizada do SVG original `ElementosAngicos-01.svg`, com cores e proporções preservadas.
+- Lock e diário persistente em `.data/` evitam dois processos no mesmo diretório e reenvio após aceitação com falha de sincronização do banco. A marca `sending` antes do SMTP impede repetição automática quando o resultado é incerto. Não apagar o diário; seguir a recuperação documentada no README. Usar uma única instância por vez, sem rodar cópias em computadores diferentes. `sent` significa aceitação pelo relay, não entrega confirmada na caixa postal.
+
+### Verificações e pendências
+
+- TypeScript, build e **16 testes** passaram com Node.js 24.22.2. Testes SMTP usaram simulação, sem mensagens reais. O teste no navegador usou PostgreSQL isolado e confirmou os cinco campos obrigatórios, bloqueio de repetição de GT, comprovante com preferências, 100 vagas e espera, e as prévias de e-mail no celular.
+- Teste remoto em uma única transação validou GTs ausentes, repetidos e inválidos, persistência em ordem, idempotência, 100 confirmações e uma inscrição na espera, bloqueio de leitura pública e atualização administrativa do estado do e-mail. Finalizou com **ROLLBACK**: zero inscrições, 100 vagas disponíveis, nenhuma pendência de e-mail fictícia. `npm run supabase:check` passou.
+- Advisors de desempenho sem ocorrências. Segurança manteve os mesmos avisos documentados nas seções anteriores: [RLS sem políticas](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy), [RPCs privilegiadas públicas](https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable) e [autenticadas](https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable), além da função preexistente `rls_auto_enable`. Não liberar leitura geral para resolver esses avisos.
+- **Publicar o frontend atualizado:** a RPC antiga sem GTs foi retirada, portanto o formulário anterior precisa do novo build. Nenhum commit, push ou deploy foi realizado pelo agente nesta atualização. O Git já tinha o primeiro commit do usuário (`47a93b3`) antes dessas alterações; não presumir mais repositório sem commits.
+- Nenhum processo de envio ficou rodando. Após preencher a chave local, conferir a autorização do relay para o remetente confirmado e iniciar o comando no PC.
+
+
+## 15. Comprovante somente por e-mail
+
+Após preencher a chave administrativa local, o usuário confirmou o recebimento de um e-mail real e solicitou retirar o botão “Baixar comprovante”. A tela final agora mantém situação, protocolo e preferências de GT e informa que o comprovante será enviado ao e-mail informado, recomendando conferir o spam. A função de geração/download do TXT foi removida. A apresentação da inscrição, as perguntas frequentes e o README foram alinhados à nova regra. O recebimento relatado pelo usuário não deve ser confundido com disparos feitos pelo agente. Publicar o novo frontend na Vercel para disponibilizar essa alteração.
+
+O usuário também solicitou informar que as mensagens são automáticas e não devem ser respondidas. O aviso “Este é um e-mail automático. Por favor, não responda a esta mensagem.” foi incluído nos modelos de confirmação e fila de espera, tanto no texto simples quanto no HTML. Reiniciar o processo local de envio para carregar o modelo atualizado; não reenviar mensagens anteriores somente por essa mudança.
+
+
+## 16. Página de participantes — fotos pendentes
+
+O usuário informou que Zara pediu fotos dos participantes, como no H2E. A referência consultada no projeto anterior é a galeria de palestrantes/convidados, não uma listagem das inscrições. Nos materiais de Angicos e nos arquivos com nomes relacionados em Downloads não foram encontradas fotos dos convidados.
+
+Foi preparada `/participantes`, adicionada ao menu, com busca por nome, cartões de retratos e links para as atividades. `site/content/participants.ts` deriva nomes e cargos da programação de Angicos e reúne ocorrências da mesma pessoa; não consulta o Supabase. O componente é `site/components/participant-gallery.tsx`. Os títulos incompletos do documento não foram completados por suposição. A navegação foi adaptada para acomodar a página adicional.
+
+O mapa `participantPhotos` está vazio: **nenhum retrato foi incluído nem reaproveitado do H2E**. Os cartões mostram iniciais e “Foto a divulgar”, inclusive em caso de falha da imagem. Quando o usuário indicar os arquivos/fontes, colocar as fotos em `site/public/images/angicos/participantes/` e preencher caminho, dimensões e crédito no mapa, conferindo as identidades. A pergunta sobre a pasta/ZIP ou busca em fontes oficiais foi apresentada ao usuário e continua necessária para concluir a galeria de fotos.
+
+TypeScript, build e os seis testes de conteúdo/rotas passaram, incluindo a nova rota e consistência dos participantes com a agenda. O estado é de estrutura pronta e retratos pendentes; não declarar que as fotos foram adicionadas. Não foi feito deploy pelo agente.

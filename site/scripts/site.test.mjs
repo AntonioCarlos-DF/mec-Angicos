@@ -4,6 +4,7 @@ import { readFile, access, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { pageFromUrl, staticPageRoute, pageHref } from '../components/site-navigation.ts';
 import { sitePages, eventTitle } from '../content/pages.ts';
+import { participants, participantPhotos } from '../content/participants.ts';
 
 const root = new URL('../', import.meta.url);
 
@@ -43,6 +44,22 @@ test('a programação preserva os três dias, as sessões de GT e os locais pend
   assert.ok(activities.find(a => a.locationPending && a.location === 'Foyer do Auditório'));
   assert.ok(activities.some(a => a.location === ''));
   assert.ok(activities.every(a => a.participants.every(p => !/ - cargo$/.test(p))));
+});
+
+test('participantes vêm da programação de Angicos e seus retratos precisam de arquivo e crédito', async () => {
+  const program = JSON.parse(await readFile(new URL('content/program.json', root), 'utf8'));
+  const activityIds = new Set(program.flatMap(day => day.activities.map(activity => activity.id)));
+  assert.ok(participants.length > 0);
+  assert.equal(new Set(participants.map(person => person.id)).size, participants.length);
+  assert.equal(participants.filter(person => person.name === 'Zara Figueiredo').length, 1);
+  assert.ok(participants.every(person => person.activities.length && person.activities.every(activity => activityIds.has(activity.id))));
+  for (const [name, photo] of Object.entries(participantPhotos)) {
+    assert.ok(participants.some(person => person.name === name), name);
+    assert.match(photo.src, /^\/images\/angicos\/participantes\/[a-z0-9-]+\.(?:webp|png|jpe?g|avif)$/);
+    assert.ok(photo.credit.trim());
+    assert.ok(photo.width > 0 && photo.height > 0);
+    await access(new URL('public' + photo.src, root));
+  }
 });
 
 test('a identidade pública contém apenas os materiais de Angicos e seus arquivos estão presentes', async () => {

@@ -1,6 +1,6 @@
-export const sitePages = ['inicio', 'sobre', 'programacao', 'grupos-de-trabalho', 'comite-cientifico', 'documento-orientador', 'inscricoes', 'informacoes'] as const;
+export const sitePages = ['inicio', 'sobre', 'programacao', 'participantes', 'grupos-de-trabalho', 'comite-cientifico', 'documento-orientador', 'inscricoes', 'informacoes'] as const;
 export const pageTitles: Record<typeof sitePages[number], string> = {
-  inicio: 'Início', sobre: 'O Seminário', programacao: 'Programação',
+  inicio: 'Início', sobre: 'O Seminário', programacao: 'Programação', participantes: 'Participantes',
   'grupos-de-trabalho': 'Grupos de Trabalho', 'comite-cientifico': 'Comitê Científico', informacoes: 'Informações',
   'documento-orientador': 'Documento orientador', inscricoes: 'Inscrições',
 };

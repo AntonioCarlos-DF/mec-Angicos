@@ -39,10 +39,10 @@
   .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 25px; min-height: 128px; }
   .brand { display: block; flex-shrink: 0; width: 146px; padding-block: 10px; }
   .brand > img { width: 100%; height: auto; }
-  .navigation { display: flex; align-items: center; gap: 23px; }
-  .navigation a { position: relative; text-decoration: none; font-size: .875rem; font-weight: 600; padding-block: 34px; white-space: nowrap; }
+  .navigation { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; column-gap: 20px; row-gap: 0; }
+  .navigation a { position: relative; text-decoration: none; font-size: .875rem; font-weight: 600; padding-block: 14px; white-space: nowrap; }
   .navigation a:hover, .navigation a[aria-current] { color: white; text-decoration: underline; }
-  .navigation a[aria-current]::after { content: ''; position: absolute; height: 3px; bottom: 18px; left: 0; right: 0; background: white; }
+  .navigation a[aria-current]::after { content: ''; position: absolute; height: 3px; bottom: 4px; left: 0; right: 0; background: white; }
   .menu-toggle { display: none; padding: 10px; border: 0; background: none; }
   .hero { position: relative; color: white; background: var(--red); overflow: hidden; }
   .hero-inner { display: grid; grid-template-columns: 1fr 1.02fr; align-items: center; gap: 65px; padding-block: 60px 72px; }
@@ -150,8 +150,8 @@
   .registration-availability .button { margin-top: 15px; }
   .registration-panel fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .registration-panel label { display: block; font-size: 1rem; font-weight: 600; margin-bottom: 22px; }
-  .registration-panel input:not([type=checkbox]) { display: block; width: 100%; padding: 12px; border: 1px solid var(--muted); border-radius: 3px; font: inherit; font-weight: 400; background: white; color: var(--ink); margin-top: 8px; }
-  .registration-panel input:disabled { background: #f4f4f4; }
+  .registration-panel input:not([type=checkbox]), .registration-panel select { display: block; width: 100%; min-width: 0; padding: 12px; border: 1px solid var(--muted); border-radius: 3px; font: inherit; font-weight: 400; background: white; color: var(--ink); margin-top: 8px; }
+  .registration-panel input:disabled, .registration-panel select:disabled { background: #f4f4f4; }
   .registration-panel .optional, .form-note { font-size: .875rem; color: var(--muted); font-weight: 400; }
   .registration-panel .consent-field { display: flex; align-items: start; gap: 12px; font-size: .9375rem; font-weight: 400; }
   .consent-field input { width: 20px; height: 20px; flex-shrink: 0; accent-color: var(--red); margin-top: 3px; }
@@ -231,6 +231,18 @@
   .search-field input { width: 100%; min-width: 0; border: 0; outline: none; color: var(--ink); background: none; font-size: 1rem; }
   .result-count { font-size: .9375rem; color: var(--muted); margin-block: 20px; }
   .empty-state { padding-block: 35px; }
+  .participants-note { max-width: 760px; color: var(--muted); margin-bottom: 28px; }
+  .participants-search { max-width: 620px; }
+  .participant-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px; }
+  .participant-card { min-width: 0; border-bottom: 1px solid var(--line); }
+  .participant-portrait { aspect-ratio: 4 / 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: var(--red); color: white; overflow: hidden; font-size: .9375rem; }
+  .participant-portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .participant-initials { font-size: 4rem; font-weight: 800; line-height: 1; }
+  .participant-copy { padding: 24px 0; }
+  .participant-copy h2 { font-size: 1.5rem; overflow-wrap: anywhere; }
+  .participant-copy p { font-size: .9375rem; color: var(--muted); margin-top: 12px; }
+  .participant-copy .participant-credit { font-size: .75rem; }
+  .participant-copy > .text-link { display: inline-block; margin-top: 18px; }
   .skip-link { position: fixed; top: -100px; left: 20px; z-index: 100; padding: 12px 20px; background: white; color: var(--red); }
   .skip-link:focus { top: 15px; }
   summary { list-style: none; }
@@ -265,12 +277,14 @@
     .document-layout { gap: 45px; grid-template-columns: minmax(0, 1fr) 140px; }
     .groups-introduction { flex-direction: column; gap: 20px; }
     .committee-list { grid-template-columns: repeat(2, 1fr); }
+    .participant-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .venue-summary { padding: 28px; }
   }
   @media (max-width: 680px) {
     .container { width: calc(100% - 40px); }
     body { font-size: 1rem; }
     .section { padding-block: 56px; }
+    .participant-grid { grid-template-columns: 1fr; gap: 28px; }
     .hero-inner { grid-template-columns: 1fr; padding-block: 32px 35px; gap: 35px; }
     .hero-copy > .eyebrow { font-size: .75rem; margin-bottom: 20px; }
     .event-wordmark { width: min(350px, 100%); }

@@ -20,7 +20,7 @@ npm run build
 npm run preview
 ```
 
-O build gera `dist/` com a página inicial e as páginas `/sobre`, `/programacao`, `/grupos-de-trabalho`, `/comite-cientifico`, `/documento-orientador`, `/inscricoes` e `/informacoes`.
+O build gera `dist/` com a página inicial e as páginas `/sobre`, `/programacao`, `/participantes`, `/grupos-de-trabalho`, `/comite-cientifico`, `/documento-orientador`, `/inscricoes` e `/informacoes`.
 
 `npm run dev` serve o desenvolvimento; `npm run preview` confere o build estático. O formulário usa o SDK do Supabase diretamente no navegador. A hospedagem na Vercel não exige servidor Node permanente nem funções locais de API.
 
@@ -56,15 +56,15 @@ A agenda é apresentada como preliminar. O ponto de interrogação no local do c
 
 Os 12 GTs foram transcritos exclusivamente do novo documento de Angicos, inclusive seu GT 3. As quantidades previstas para os GTs não são apresentadas como vagas de inscrição.
 
-O projeto utiliza apenas a estrutura técnica da base copiada. Conteúdos, mídias, documentos, endpoints, dados e configurações de serviços do evento anterior foram removidos da aplicação. As inscrições de Angicos usam uma implementação própria, com tabela e RPCs separadas no projeto Supabase definido pelo usuário. Não há envio automático de e-mails.
+O projeto utiliza apenas a estrutura técnica da base copiada. Conteúdos, mídias, documentos, endpoints, dados e configurações de serviços do evento anterior foram removidos da aplicação. As inscrições de Angicos usam uma implementação própria, com tabela e RPCs separadas no projeto Supabase definido pelo usuário. O envio de e-mails é feito pelo processo local descrito abaixo, enquanto ele estiver em execução.
 
 ## Inscrições: 100 vagas confirmadas e fila de espera
 
-O formulário coleta nome completo, e-mail e, opcionalmente, instituição/organização. A concordância com o uso dos dados para organizar a participação é obrigatória. Cada e-mail pode ter uma única inscrição, seja confirmada ou na espera. Após o envio, o site apresenta a situação, o protocolo e permite baixar um comprovante.
+O formulário exige nome completo, e-mail e três GTs diferentes, em ordem de preferência. A instituição/organização foi retirada do formulário. As opções são os 12 GTs de `content/groups.json` e são validadas também no PostgreSQL; elas não fazem reserva automática de vaga em um GT. A concordância com o uso dos dados para organizar a participação é obrigatória. Cada e-mail pode ter uma única inscrição, seja confirmada ou na espera. Após o envio, o site apresenta a situação, o protocolo e as preferências de GT. O comprovante segue por e-mail; a opção de download na tela foi retirada a pedido do usuário.
 
 A capacidade de 100 vagas confirmadas é aplicada no PostgreSQL. A tabela `public.angicos_registrations` reserva `slot` único de 1 a 100 para as inscrições confirmadas. Após preencher essas vagas, o cadastro continua aberto: cada inscrição adicional recebe `slot` nulo e `waitlist_position` positiva e única, em ordem de inscrição. Uma restrição impede registros sem situação ou com vaga e posição de espera ao mesmo tempo. A função de cadastro valida os dados e serializa as gravações em uma transação. Reenvios idempotentes devolvem o mesmo protocolo e situação, sem duplicar vaga ou posição na fila.
 
-A disponibilidade conta somente as vagas confirmadas e mantém `open` e `waitlistOpen` verdadeiros ao atingir 100. O retorno do cadastro inclui `status` (`confirmed` ou `waitlisted`) e `waitlistPosition` (nulo para confirmados). A tela e o comprovante da fila informam a posição e deixam claro que a participação depende da liberação de vaga e da confirmação pela organização. Não há limite adicional configurado para o tamanho da fila, promoção automática, interface de cancelamento ou envio automático de e-mails. A organização pode consultar a fila administrativamente no Table Editor, ordenando `waitlist_position` de forma crescente.
+A disponibilidade conta somente as vagas confirmadas e mantém `open` e `waitlistOpen` verdadeiros ao atingir 100. O retorno do cadastro inclui `status` (`confirmed` ou `waitlisted`) e `waitlistPosition` (nulo para confirmados). A tela e o comprovante da fila informam a posição e deixam claro que a participação depende da liberação de vaga e da confirmação pela organização. Não há limite adicional configurado para o tamanho da fila, promoção automática, interface de cancelamento ou envio de e-mails pela Vercel. A organização pode consultar a fila administrativamente no Table Editor, ordenando `waitlist_position` de forma crescente.
 
 A tabela tem RLS habilitado e acesso direto revogado para `anon` e `authenticated`. O navegador pode executar somente as funções de disponibilidade e cadastro de Angicos. A disponibilidade retorna apenas o total de vagas, as vagas restantes e a situação. Os dados pessoais podem ser consultados administrativamente no Table Editor do Supabase; não há uma listagem pública. Não há banco local nem envio automático de e-mails.
 
@@ -72,7 +72,7 @@ A tabela tem RLS habilitado e acesso direto revogado para `anon` e `authenticate
 
 Projeto: `juzidoloikzdpqsclvfx`.
 
-As duas migrações já foram aplicadas no projeto informado; não as reaplique. Para preparar um ambiente novo, execute uma vez, nesta ordem, [202612080001_angicos_registrations.sql](supabase/migrations/202612080001_angicos_registrations.sql) e [20261209004648_angicos_registration_waitlist.sql](supabase/migrations/20261209004648_angicos_registration_waitlist.sql) no SQL Editor do ambiente de destino. A primeira cria a tabela e as RPCs; a segunda adiciona a fila de espera sem remover inscrições nem alterar protocolos e vagas confirmadas existentes. A chave publicável configura a aplicação; a criação da estrutura exige acesso administrativo ao projeto.
+As quatro migrações de `supabase/migrations/` já foram aplicadas no projeto informado; não as reaplique. Para preparar um ambiente novo, execute uma vez, nesta ordem, [202612080001_angicos_registrations.sql](supabase/migrations/202612080001_angicos_registrations.sql) , [20261209004648_angicos_registration_waitlist.sql](supabase/migrations/20261209004648_angicos_registration_waitlist.sql), [20261209121616_angicos_registration_gt_preferences.sql](supabase/migrations/20261209121616_angicos_registration_gt_preferences.sql) e [20261209121902_angicos_registration_email_delivery.sql](supabase/migrations/20261209121902_angicos_registration_email_delivery.sql) no SQL Editor do ambiente de destino. A primeira cria a tabela e as RPCs; a segunda adiciona a fila de espera sem remover inscrições nem alterar protocolos e vagas confirmadas existentes. A terceira migração exige os três GTs nas novas inscrições e retira a assinatura antiga da RPC; a quarta registra o envio dos e-mails. A chave publicável configura a aplicação; a criação da estrutura exige acesso administrativo ao projeto.
 
 As migrações foram validadas localmente com PostgreSQL em memória, incluindo preservação de inscrições existentes, permissões de leitura e gravação, dados inválidos, duplicidade, reenvio, preenchimento das 100 vagas e entrada na fila de espera. Esses testes não criam registros no Supabase real.
 
@@ -90,14 +90,68 @@ A URL é `https://juzidoloikzdpqsclvfx.supabase.co`. Use a chave publicável do 
 
 A aplicação está pronta para hospedagem estática. A migração do Supabase foi aplicada e verificada em 08/12/2026; não foi realizado deploy da Vercel nesta etapa.
 
-### Estado remoto verificado em 08/12/2026
+### Estado remoto inicial verificado em 08/12/2026
 
 O projeto `juzidoloikzdpqsclvfx` registrou as migrações `angicos_registrations`, versão `20261209000740`, e `angicos_registration_waitlist`, versão `20261209004746` (horários UTC). A RPC pública e `npm run supabase:check` confirmaram capacidade de 100, 100 vagas restantes e fila de espera habilitada. O teste remoto confirmou 100 vagas e as posições 1 e 2 na espera, com idempotência, duplicidade e proteção dos dados, em uma transação com rollback. A consulta posterior confirmou zero inscrições confirmadas e zero na espera. TypeScript, nove testes locais e build passaram com Node.js 24.22.2. O teste no navegador usou PostgreSQL isolado e conferiu comprovantes distintos, fila no celular e o caso em que a última vaga é ocupada durante o preenchimento do formulário.
 
 O projeto ainda se chama `mec-hiphop` no painel e contém tabelas `h2e_*` preexistentes, preservadas. Angicos utiliza exclusivamente sua própria tabela e suas duas RPCs nesse mesmo projeto Supabase; os dados dos eventos não foram copiados nem combinados.
 
-RLS e revogações de acesso direto foram conferidos. Os advisors sinalizam a ausência intencional de políticas na tabela e a execução pública das duas RPCs privilegiadas, conforme o modelo aprovado. Há também um aviso preexistente sobre `rls_auto_enable`, preservada nesta etapa. Os detalhes e links dos advisors estão nas seções 12 e 13 de [CONTEXTO_E_RETOMADA_ANGICOS.md](../CONTEXTO_E_RETOMADA_ANGICOS.md). A pendência atual é configurar e publicar na Vercel, e conferir o formulário no endereço publicado.
+RLS e revogações de acesso direto foram conferidos. Os advisors sinalizam a ausência intencional de políticas na tabela e a execução pública das duas RPCs privilegiadas, conforme o modelo aprovado. Há também um aviso preexistente sobre `rls_auto_enable`, preservada nesta etapa. Os detalhes e links dos advisors estão nas seções 12 e 13 de [CONTEXTO_E_RETOMADA_ANGICOS.md](../CONTEXTO_E_RETOMADA_ANGICOS.md). O endereço informado pelo usuário é https://seminario-angicos.vercel.app/. As alterações locais ainda precisam de novo deploy para usar o formulário atualizado.
 
 ## Documento orientador
 
 Conforme a confirmação do usuário, `NotaTecnicaAngicosRN.pdf` está disponível integralmente em `public/documents/NotaTecnicaAngicosRN.pdf`. A página `/documento-orientador` oferece leitura e download. `content/participation.json` define o título e o caminho do documento; os testes impedem a publicação acidental de PDFs fora dessa configuração. O arquivo original permanece em `../identidadeVisual/angicos/`.
+
+
+## Atualização de 09/12/2026: GTs e e-mails no PC
+
+Foram aplicadas as migrações `angicos_registration_gt_preferences` (versão remota `20261209123407`) e `angicos_registration_email_delivery` (`20261209123410`, horários UTC). O cadastro exige três GTs diferentes entre 1 e 12 e grava `gt_first`, `gt_second`, `gt_third`. A confirmação, o comprovante e o e-mail mostram as preferências na ordem escolhida. A RPC antiga sem esses campos foi retirada: **publique o frontend atualizado na Vercel para continuar recebendo inscrições com GTs**.
+
+Inscrições anteriores são preservadas sem inventar preferências. Apenas essas linhas recebem `gt_choices_required=false`; novas linhas recebem `true`. A coluna antiga `institution` permanece para preservar dados históricos, mas não é mais solicitada. Não há bloqueio geral de 100 cadastros: continuam sendo 100 vagas confirmadas e fila de espera depois disso.
+
+TypeScript, os 16 testes, build e teste no navegador (incluindo celular e as duas prévias de e-mail) passaram. O teste remoto criou 100 confirmados e um registro na espera dentro de uma transação com rollback; validou GTs inválidos/repetidos/ausentes, idempotência e a atualização administrativa do estado de envio. Ao final ficaram **zero inscrições e 100 vagas disponíveis**. Nenhum e-mail real foi enviado.
+
+### Configuração local dos e-mails
+
+O processo replica o fluxo local do H2E: Node.js 24+ consulta apenas `angicos_registrations` no Supabase e Python 3 envia pelo relay institucional. Não há servidor HTTP ou banco local para as inscrições. A Vercel continua servindo o frontend estático.
+
+O arquivo **`.env.email.local`** foi preparado neste PC e fica ignorado pelo Git. Em outro PC, copie `.env.email.example` para `.env.email.local`. Preencha:
+
+- `SUPABASE_SECRET_KEY`: chave secret ou `service_role` do projeto `juzidoloikzdpqsclvfx`, usada exclusivamente pelo processo local. Não colocar essa chave em `VITE_*`, no Git ou na Vercel. A chave publicável do navegador não permite consultar os destinatários.
+- `REGISTRATION_EMAIL_FROM`: nome e endereço remetente aprovados para Angicos, no formato `Nome <endereco@dominio>`. O usuário confirmou `eventossecadi@mec.gov.br`; o remetente já está configurado como `Seminário Angicos <eventossecadi@mec.gov.br>`.
+- `REGISTRATION_EMAIL_REPLY_TO`: configurado como `eventossecadi@mec.gov.br` para respostas.
+- `PUBLIC_ORIGIN`: já configurado como `https://seminario-angicos.vercel.app`.
+
+A configuração do relay usa `relaysistemas.mec.gov.br:25`, sem autenticação por usuário/senha, dependendo da rede e do IP liberado. O perfil local segue o H2E: `MEC_RELAY_TLS=off` (sem STARTTLS). A primeira checagem em `auto` encontrou certificado autoassinado; para usar TLS validado, configure `MEC_RELAY_TLS=required` e `MEC_RELAY_CA_FILE` com a CA fornecida pelo MEC. A checagem de conexão/NOOP com o perfil local passou em 09/12/2026; isso não confirma autorização para retransmitir mensagens, que depende também do remetente e do IP.
+
+Execute dentro de `site`:
+
+```sh
+npm run email:preview
+npm run registrations:mec:check
+npm run registrations:mec:once
+npm run registrations:mec:watch
+```
+
+`email:preview` gera `.data/email-preview-confirmado.html` e `.data/email-preview-espera.html`, sem enviar nada. `check` só conecta e executa NOOP, sem consultar destinatários ou enviar mensagens. `once` processa até 100 pendências; `watch` repete lotes a cada 30 segundos enquanto o terminal estiver aberto. Para parar, use `Ctrl+C`. Para filtrar uma pessoa já cadastrada: `npm run registrations:mec:once -- --email=destinatario@exemplo.com`.
+
+Os e-mails usam a assinatura original de Angicos rasterizada de `ElementosAngicos-01.svg`, sem alterar cores/proporções, conteúdo de Angicos e links da URL informada. A espera recebe posição e aviso de que a participação depende de liberação de vaga e confirmação da organização. As versões em texto e HTML informam: “Este é um e-mail automático. Por favor, não responda a esta mensagem.” Nenhum remetente, conteúdo ou credencial do evento anterior foi copiado.
+
+### Estado e recuperação de envio
+
+A tabela guarda `email_status` (`pending` ou `sent`), `email_provider_id`, `email_sent_at` e `email_attempted_at`. `sent` significa que o relay aceitou a mensagem, não comprova entrega na caixa de entrada. Dados pessoais permanecem sem acesso direto de `anon` e `authenticated`; o processo local usa acesso administrativo.
+
+O diretório privado `.data/`, ignorado pelo Git, contém `angicos-relay.lock` e `angicos-relay-journal.jsonl`. Preserve esse diretório ao reiniciar ou mudar o processo de máquina. O lock impede dois processos no mesmo diretório. Execute apenas uma instância, em um PC por vez; o lock não coordena computadores com diretórios separados.
+
+O diário grava e sincroniza uma marca `sending` antes da chamada SMTP e `accepted` após a aceitação. Se o banco falhar depois da aceitação, o processo seguinte sincroniza o estado sem reenviar. Um timeout ou queda entre essas etapas deixa resultado desconhecido: o processo para e não reenvia automaticamente. Confira o relay antes de alterar uma entrada `sending`; se a mensagem foi aceita, registre `accepted` com a data, e, somente se não foi aceita, retire a entrada correspondente para permitir nova tentativa. Não apague o diário inteiro para resolver uma falha. Lock remanescente só deve ser removido depois de verificar que o PID/host registrados não estão executando o processo.
+
+O remetente e o endereço de respostas estão configurados como `eventossecadi@mec.gov.br`. O envio real ainda depende de preencher a chave administrativa local e confirmar a autorização do relay para esse remetente. Nenhum processo de envio ficou rodando nesta implementação.
+
+
+## Participantes e retratos
+
+A página `/participantes` reúne os convidados indicados na programação preliminar, com busca por nome (sem diferenciar acentos) e link para a atividade. A lista deriva de `content/program.json`, sem repetir uma pessoa por aparecer em mais de uma atividade. Não utiliza os dados pessoais do banco de inscrições.
+
+`content/participants.ts` contém `participantPhotos`, que associa o nome da pessoa a `src`, `width`, `height`, `credit` e, opcionalmente, `position` e `sourceUrl`. As fotos devem ficar em `public/images/angicos/participantes/`, com nomes de arquivo em minúsculas e hífens. Use somente retratos identificados para os convidados de Angicos, preservando os créditos e a fonte. Não copiar automaticamente as fotos do evento anterior.
+
+No momento, não foram fornecidas fotos de participantes entre os materiais de Angicos. Os cartões exibem iniciais e “Foto a divulgar” quando não existe imagem ou ela falha. A página está preparada, mas a inclusão dos retratos depende de o usuário indicar a pasta/ZIP ou as fontes a utilizar. Nomes incompletos permanecem conforme o documento; não completar identidades por suposição.

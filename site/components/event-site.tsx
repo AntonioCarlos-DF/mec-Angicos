@@ -6,6 +6,7 @@ import { pageHref, sitePages, type SitePage } from './site-navigation';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './site-ui';
 import InstitutionalBrands from './institutional-brands';
 import RegistrationForm from './registration-form';
+import ParticipantGallery from './participant-gallery';
 import participation from '../content/participation.json';
 
 const artwork = (number: string) => `/images/angicos/ElementosAngicos-${number}.svg`;
@@ -107,9 +108,9 @@ function GuidingDocument() {
 }
 
 function Registrations() {
-  return <><PageHeading page="inscricoes" description="Participe do I Seminário Nacional de Educação Popular em Políticas Educacionais."><span className="status-label">{participation.capacity} vagas + fila de espera</span></PageHeading><section className="section"><div className="container registration-layout"><div className="registration-introduction"><span className="eyebrow red">PARTICIPE DO SEMINÁRIO</span><h2>Seu lugar neste encontro.</h2><p>São {participation.capacity} vagas para o evento, de 17 a 19 de dezembro de 2026, em Angicos, no Rio Grande do Norte.</p><p>Após o preenchimento das vagas, você pode se inscrever na fila de espera. Preencha o formulário, confira sua situação e guarde o comprovante disponibilizado após o envio.</p><a className="text-link red" href={pageHref('programacao')}>Conheça a programação</a></div><RegistrationForm /></div></section></>;
+  return <><PageHeading page="inscricoes" description="Participe do I Seminário Nacional de Educação Popular em Políticas Educacionais."><span className="status-label">{participation.capacity} vagas + fila de espera</span></PageHeading><section className="section"><div className="container registration-layout"><div className="registration-introduction"><span className="eyebrow red">PARTICIPE DO SEMINÁRIO</span><h2>Seu lugar neste encontro.</h2><p>São {participation.capacity} vagas para o evento, de 17 a 19 de dezembro de 2026, em Angicos, no Rio Grande do Norte.</p><p>Após o preenchimento das vagas, você pode se inscrever na fila de espera. Preencha o formulário e confira sua situação após o envio. O comprovante da sua inscrição será enviado por e-mail.</p><a className="text-link red" href={pageHref('programacao')}>Conheça a programação</a></div><RegistrationForm /></div></section></>;
 }
 
 export default function EventSite({ page }: { page: SitePage }) {
-  return <><a className="skip-link" href="#conteudo">Pular para o conteúdo</a><Header page={page} /><main id="conteudo" key={page}>{page === 'inicio' ? <Home /> : page === 'sobre' ? <About /> : page === 'programacao' ? <Program /> : page === 'grupos-de-trabalho' ? <WorkingGroups /> : page === 'comite-cientifico' ? <Committee /> : page === 'documento-orientador' ? <GuidingDocument /> : page === 'inscricoes' ? <Registrations /> : <Information />}</main><Footer /></>;
+  return <><a className="skip-link" href="#conteudo">Pular para o conteúdo</a><Header page={page} /><main id="conteudo" key={page}>{page === 'inicio' ? <Home /> : page === 'sobre' ? <About /> : page === 'programacao' ? <Program /> : page === 'participantes' ? <><PageHeading page="participantes" description="Conheça as pessoas indicadas na programação do Seminário de Angicos." /><ParticipantGallery /></> : page === 'grupos-de-trabalho' ? <WorkingGroups /> : page === 'comite-cientifico' ? <Committee /> : page === 'documento-orientador' ? <GuidingDocument /> : page === 'inscricoes' ? <Registrations /> : <Information />}</main><Footer /></>;
 }
