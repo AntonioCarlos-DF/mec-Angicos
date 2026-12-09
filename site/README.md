@@ -60,7 +60,7 @@ O projeto utiliza apenas a estrutura técnica da base copiada. Conteúdos, mídi
 
 ## Inscrições: 100 vagas confirmadas e fila de espera
 
-O formulário exige nome completo, e-mail e três GTs diferentes, em ordem de preferência. A instituição/organização foi retirada do formulário. As opções são os 12 GTs de `content/groups.json` e são validadas também no PostgreSQL; elas não fazem reserva automática de vaga em um GT. A concordância com o uso dos dados para organizar a participação é obrigatória. Cada e-mail pode ter uma única inscrição, seja confirmada ou na espera. Após o envio, o site apresenta a situação, o protocolo e as preferências de GT. O comprovante segue por e-mail; a opção de download na tela foi retirada a pedido do usuário.
+O formulário exige nome completo, e-mail, organização e três GTs diferentes, em ordem de preferência. As opções são os 12 GTs de `content/groups.json` e são validadas também no PostgreSQL; elas não fazem reserva automática de vaga em um GT. A concordância com o uso dos dados para organizar a participação é obrigatória. Cada e-mail pode ter uma única inscrição, seja confirmada ou na espera. Após o envio, o site apresenta a situação, o protocolo e as preferências de GT. O comprovante segue por e-mail; a opção de download na tela foi retirada a pedido do usuário.
 
 A capacidade de 100 vagas confirmadas é aplicada no PostgreSQL. A tabela `public.angicos_registrations` reserva `slot` único de 1 a 100 para as inscrições confirmadas. Após preencher essas vagas, o cadastro continua aberto: cada inscrição adicional recebe `slot` nulo e `waitlist_position` positiva e única, em ordem de inscrição. Uma restrição impede registros sem situação ou com vaga e posição de espera ao mesmo tempo. A função de cadastro valida os dados e serializa as gravações em uma transação. Reenvios idempotentes devolvem o mesmo protocolo e situação, sem duplicar vaga ou posição na fila.
 
@@ -72,7 +72,7 @@ A tabela tem RLS habilitado e acesso direto revogado para `anon` e `authenticate
 
 Projeto: `juzidoloikzdpqsclvfx`.
 
-As quatro migrações de `supabase/migrations/` já foram aplicadas no projeto informado; não as reaplique. Para preparar um ambiente novo, execute uma vez, nesta ordem, [202612080001_angicos_registrations.sql](supabase/migrations/202612080001_angicos_registrations.sql) , [20261209004648_angicos_registration_waitlist.sql](supabase/migrations/20261209004648_angicos_registration_waitlist.sql), [20261209121616_angicos_registration_gt_preferences.sql](supabase/migrations/20261209121616_angicos_registration_gt_preferences.sql) e [20261209121902_angicos_registration_email_delivery.sql](supabase/migrations/20261209121902_angicos_registration_email_delivery.sql) no SQL Editor do ambiente de destino. A primeira cria a tabela e as RPCs; a segunda adiciona a fila de espera sem remover inscrições nem alterar protocolos e vagas confirmadas existentes. A terceira migração exige os três GTs nas novas inscrições e retira a assinatura antiga da RPC; a quarta registra o envio dos e-mails. A chave publicável configura a aplicação; a criação da estrutura exige acesso administrativo ao projeto.
+As cinco migrações de `supabase/migrations/` já foram aplicadas no projeto informado; não as reaplique. Para preparar um ambiente novo, execute uma vez, nesta ordem, [202612080001_angicos_registrations.sql](supabase/migrations/202612080001_angicos_registrations.sql) , [20261209004648_angicos_registration_waitlist.sql](supabase/migrations/20261209004648_angicos_registration_waitlist.sql), [20261209121616_angicos_registration_gt_preferences.sql](supabase/migrations/20261209121616_angicos_registration_gt_preferences.sql) , [20261209121902_angicos_registration_email_delivery.sql](supabase/migrations/20261209121902_angicos_registration_email_delivery.sql) e [20261209204836_angicos_registration_required_organization.sql](supabase/migrations/20261209204836_angicos_registration_required_organization.sql) no SQL Editor do ambiente de destino. A primeira cria a tabela e as RPCs; a segunda adiciona a fila de espera sem remover inscrições nem alterar protocolos e vagas confirmadas existentes. A terceira migração exige os três GTs nas novas inscrições; a quarta registra o envio dos e-mails; a quinta exige a organização e atualiza a assinatura da RPC. A chave publicável configura a aplicação; a criação da estrutura exige acesso administrativo ao projeto.
 
 As migrações foram validadas localmente com PostgreSQL em memória, incluindo preservação de inscrições existentes, permissões de leitura e gravação, dados inválidos, duplicidade, reenvio, preenchimento das 100 vagas e entrada na fila de espera. Esses testes não criam registros no Supabase real.
 
@@ -107,7 +107,7 @@ Conforme a confirmação do usuário, `NotaTecnicaAngicosRN.pdf` está disponív
 
 Foram aplicadas as migrações `angicos_registration_gt_preferences` (versão remota `20261209123407`) e `angicos_registration_email_delivery` (`20261209123410`, horários UTC). O cadastro exige três GTs diferentes entre 1 e 12 e grava `gt_first`, `gt_second`, `gt_third`. A confirmação, o comprovante e o e-mail mostram as preferências na ordem escolhida. A RPC antiga sem esses campos foi retirada: **publique o frontend atualizado na Vercel para continuar recebendo inscrições com GTs**.
 
-Inscrições anteriores são preservadas sem inventar preferências. Apenas essas linhas recebem `gt_choices_required=false`; novas linhas recebem `true`. A coluna antiga `institution` permanece para preservar dados históricos, mas não é mais solicitada. Não há bloqueio geral de 100 cadastros: continuam sendo 100 vagas confirmadas e fila de espera depois disso.
+Inscrições anteriores são preservadas sem inventar preferências. Apenas essas linhas recebem `gt_choices_required=false`; novas linhas recebem `true`. A coluna `institution` preserva os dados históricos e, após a atualização de Organização obrigatória, armazena esse novo campo do formulário. Não há bloqueio geral de 100 cadastros: continuam sendo 100 vagas confirmadas e fila de espera depois disso.
 
 TypeScript, os 16 testes, build e teste no navegador (incluindo celular e as duas prévias de e-mail) passaram. O teste remoto criou 100 confirmados e um registro na espera dentro de uma transação com rollback; validou GTs inválidos/repetidos/ausentes, idempotência e a atualização administrativa do estado de envio. Ao final ficaram **zero inscrições e 100 vagas disponíveis**. Nenhum e-mail real foi enviado.
 
@@ -162,3 +162,20 @@ No momento, não foram fornecidas fotos de participantes entre os materiais de A
 ## Exibição simplificada de programação e GTs
 
 A pedido do usuário, a programação pública apresenta horário, título da atividade e local, sem participantes ou mediação, inclusive na impressão. A busca considera somente atividade e local. Na página de GTs, cada item contém apenas número e título, sem expansão, coordenação, local ou texto complementar; a busca usa somente o número e o nome do GT. A lista de opções do formulário mantém os 12 temas. Os documentos originais e os dados de referência foram preservados.
+
+
+## Organização obrigatória e aviso de custos
+
+O campo **Organização**, obrigatório e com até 200 caracteres, aparece depois do e-mail. A RPC de cadastro recebe `p_organization`, valida conteúdo não vazio e grava o valor aparado em `institution`. A resposta inclui `organization`, usada na tela de confirmação; o e-mail também mostra a organização, quando disponível.
+
+A migração `20261209204836_angicos_registration_required_organization.sql` já foi aplicada, com versão remota `20261209205618`. As duas inscrições existentes foram preservadas sem preencher a organização por suposição; receberam `organization_required=false`. Novas linhas recebem `true` e a restrição do banco exige a organização. A assinatura anterior da RPC sem organização foi retirada: publicar o frontend atualizado para continuar recebendo novos cadastros.
+
+Na apresentação de inscrições foi incluída a frase: “Os custos de participação no evento são de responsabilidade do participante.”
+
+TypeScript, 18 testes, build e conferência no navegador passaram. A verificação remota usou rollback e não deixou registros de teste: as duas inscrições anteriores permaneceram, com 98 vagas disponíveis na consulta. Nenhum e-mail foi enviado pelo agente. Reiniciar o processo local de envio para carregar a consulta e o modelo de e-mail atualizados.
+
+## Página 404
+
+`public/404.html` é uma página independente, em Rawline, vermelho e branco, com a marca e a ilustração originais de Angicos. Funciona sem JavaScript e oferece links absolutos para o início e a programação, inclusive quando o endereço inválido tem vários níveis.
+
+O Vite copia o arquivo para `dist/404.html`. A Vercel reconhece esse arquivo e o entrega em URLs inexistentes com status HTTP 404, conforme sua [documentação de páginas 404](https://vercel.com/docs/routing/custom-404-pages). Não foi adicionado redirecionamento geral para a página inicial. O middleware local de desenvolvimento e preview também responde com essa 404 para páginas desconhecidas, preservando as rotas existentes e os arquivos estáticos. Foram conferidos GET, HEAD, status, links e exibição em computador e celular. A mudança na hospedagem depende do próximo deploy.

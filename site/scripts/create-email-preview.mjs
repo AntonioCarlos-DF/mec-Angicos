@@ -5,7 +5,7 @@ const directory = new URL('../.data/', import.meta.url);
 await mkdir(directory, { recursive: true, mode: 0o700 });
 for (const waiting of [false, true]) {
   const content = confirmationEmail({ siteUrl: process.env.PUBLIC_ORIGIN || 'https://example.invalid', registration: {
-    protocol: 'ANG-' + 'A'.repeat(32), full_name: 'Participante de demonstração', slot: waiting ? null : 1,
+    protocol: 'ANG-' + 'A'.repeat(32), full_name: 'Participante de demonstração', institution: 'Organização de demonstração', slot: waiting ? null : 1,
     waitlist_position: waiting ? 1 : null, gt_first: 1, gt_second: 2, gt_third: 3,
   } });
   let html = content.html;

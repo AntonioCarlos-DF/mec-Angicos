@@ -10,7 +10,7 @@ import { confirmationEmail } from './email/confirmation-email.mjs';
 import { openJournal, processBatch } from './email/delivery.mjs';
 import { createSupabaseStore, projectUrl } from './email/supabase-store.mjs';
 
-const registration = { protocol: 'ANG-' + 'A'.repeat(32), full_name: 'Pessoa <Teste>', email: 'pessoa@example.test', slot: 1, waitlist_position: null, gt_first: 12, gt_second: 2, gt_third: 3 };
+const registration = { protocol: 'ANG-' + 'A'.repeat(32), full_name: 'Pessoa <Teste>', email: 'pessoa@example.test', institution: 'Organização <Teste>', slot: 1, waitlist_position: null, gt_first: 12, gt_second: 2, gt_third: 3 };
 const siteUrl = 'https://seminario-angicos.vercel.app';
 
 test('e-mail de Angicos distingue confirmação e espera, preserva identidade e escapa dados', () => {
@@ -18,6 +18,8 @@ test('e-mail de Angicos distingue confirmação e espera, preserva identidade e 
   assert.match(confirmed.subject, /Inscrição confirmada/);
   assert.match(confirmed.html, /Pessoa &lt;Teste&gt;/);
   assert.match(confirmed.text, /17 a 19 de dezembro de 2026/);
+  assert.match(confirmed.text, /Organização: Organização <Teste>/);
+  assert.match(confirmed.html, /Organização &lt;Teste&gt;/);
   assert.match(confirmed.text, /1ª opção: GT 12/);
   assert.match(confirmed.text, /2ª opção: GT 2/);
   assert.match(confirmed.html, /https:\/\/seminario-angicos.vercel.app\/programacao/);
@@ -31,6 +33,7 @@ test('e-mail de Angicos distingue confirmação e espera, preserva identidade e 
   assert.doesNotMatch(waiting.text, /vaga.*confirmada|vaga garantida/i);
   const legacy = confirmationEmail({ registration: { ...registration, gt_first: null }, siteUrl });
   assert.match(legacy.text, /não informadas na inscrição original/);
+  assert.doesNotThrow(() => confirmationEmail({registration: {...registration, institution: ''}, siteUrl}));
 });
 
 test('diário persistente sincroniza envio aceito após falha no banco sem reenviar', async () => {

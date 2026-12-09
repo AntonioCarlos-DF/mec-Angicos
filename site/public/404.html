@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#a81916" />
+    <meta name="robots" content="noindex" />
+    <title>Página não encontrada | Seminário de Angicos</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/rawline/rawline-400.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/rawline/rawline-800.woff2" crossorigin />
+    <style>
+      @font-face { font-family: Rawline; font-weight: 400; font-display: swap; src: url('/fonts/rawline/rawline-400.woff2') format('woff2'); }
+      @font-face { font-family: Rawline; font-weight: 800; font-display: swap; src: url('/fonts/rawline/rawline-800.woff2') format('woff2'); }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font-family: Rawline, Verdana, sans-serif; color: #171717; background: #fff; line-height: 1.7; }
+      a { text-underline-offset: 5px; }
+      a:focus-visible { outline: 3px solid #171717; outline-offset: 5px; }
+      header { background: #a81916; color: #fff; }
+      header a { display: block; width: fit-content; }
+      header a:focus-visible { outline-color: #fff; }
+      .container { width: min(1200px, calc(100% - 80px)); margin-inline: auto; }
+      .header-inner { min-height: 128px; display: flex; align-items: center; padding-block: 10px; }
+      .wordmark { display: block; width: 146px; height: auto; }
+      main { flex: 1; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 80px; align-items: center; padding-block: 64px; }
+      .eyebrow { color: #a81916; font-size: .8125rem; font-weight: 800; letter-spacing: .1em; }
+      .error-code { margin: 12px 0; color: #a81916; font-size: clamp(5rem, 10vw, 8rem); line-height: 1; font-weight: 800; letter-spacing: -.05em; }
+      h1 { margin: 24px 0 20px; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.2; letter-spacing: -.025em; font-weight: 800; }
+      .description { max-width: 520px; font-size: 1.0625rem; color: #444; }
+      .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+      .button { display: inline-flex; justify-content: center; align-items: center; min-height: 48px; padding: 13px 22px; border: 1px solid #a81916; color: #fff; background: #a81916; text-decoration: none; font-size: .9375rem; font-weight: 800; border-radius: 3px; }
+      .button-outline { color: #a81916; background: #fff; }
+      .button:hover { text-decoration: underline; }
+      .artwork { display: grid; place-items: center; background: #a81916; padding: 44px; }
+      .artwork img { display: block; width: 100%; max-width: 280px; height: auto; }
+      footer { border-top: 1px solid #a8191638; padding-block: 24px; color: #444; font-size: .875rem; }
+      footer p { margin: 0; }
+      @media (max-width: 760px) {
+        .container { width: calc(100% - 40px); }
+        .header-inner { min-height: 108px; }
+        .wordmark { width: 120px; }
+        main { grid-template-columns: 1fr; gap: 40px; padding-block: 44px; }
+        .artwork { padding: 28px; }
+        .artwork img { max-width: 160px; }
+        .button { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <header><div class="container header-inner"><a href="/" aria-label="Seminário de Angicos — página inicial"><img class="wordmark" src="/images/angicos/ElementosAngicos-01.svg" width="1525" height="1098" alt="I Seminário Nacional de Educação Popular em Políticas Educacionais" /></a></div></header>
+    <main class="container">
+      <div>
+        <span class="eyebrow">ANGICOS · EDUCAÇÃO POPULAR</span>
+        <p class="error-code">404</p>
+        <h1>Página não encontrada</h1>
+        <p class="description">Não encontramos a página que você procurou. Confira o endereço ou continue pelos links abaixo.</p>
+        <nav class="actions" aria-label="Continuar no site"><a class="button" href="/">Voltar ao início</a><a class="button button-outline" href="/programacao">Ver programação</a></nav>
+      </div>
+      <div class="artwork" aria-hidden="true"><img src="/images/angicos/ElementosAngicos-05.svg" width="1156" height="1197" alt="" /></div>
+    </main>
+    <footer><div class="container"><p>17 a 19 de dezembro de 2026 · Angicos, Rio Grande do Norte</p></div></footer>
+  </body>
+</html>

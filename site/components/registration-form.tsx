@@ -46,7 +46,7 @@ export default function RegistrationForm() {
     if (pending || !availability?.open) return;
     const form = new FormData(e.currentTarget);
     requestId.current ||= crypto.randomUUID();
-    const payload = { fullName: String(form.get('fullName') || ''), email: String(form.get('email') || ''), gtChoices: gtChoices.map(Number) as GtChoices, consent: form.get('consent') === 'on', requestId: requestId.current };
+    const payload = { fullName: String(form.get('fullName') || ''), email: String(form.get('email') || ''), organization: String(form.get('organization') || ''), gtChoices: gtChoices.map(Number) as GtChoices, consent: form.get('consent') === 'on', requestId: requestId.current };
     setPending(true);
     setError('');
     try {
@@ -66,6 +66,7 @@ export default function RegistrationForm() {
     <h2>{receipt.status === 'waitlisted' ? `Você está na fila de espera, ${name}.` : `Nos encontramos em Angicos, ${name}.`}</h2>
     {receipt.status === 'waitlisted' ? <><p><strong>Posição na fila de espera: {receipt.waitlistPosition}</strong></p><p>As {participation.capacity} vagas foram preenchidas. Sua inscrição na fila de espera foi registrada; a participação depende da liberação de vaga e da confirmação pela organização.</p></> : <p>Sua vaga está confirmada.</p>}
     <p>O comprovante da sua inscrição será enviado para o e-mail informado. Confira também a pasta de spam e guarde o protocolo abaixo.</p><p className="receipt-protocol"><strong>Protocolo</strong><span>{receipt.protocol}</span></p>
+    <p><strong>Organização:</strong> {receipt.organization}</p>
     <p><strong>Suas preferências de GT</strong></p><ol>{receipt.gtChoices.map(gt => <li key={gt}>GT {gt} — {groups.find(group => group.number === gt)?.title}</li>)}</ol>
   </div>;
 
@@ -76,6 +77,7 @@ export default function RegistrationForm() {
         <legend className="sr-only">Dados para inscrição</legend>
         <label>Nome completo <span aria-hidden="true">*</span><input name="fullName" autoComplete="name" required minLength={3} maxLength={160} /></label>
         <label>E-mail <span aria-hidden="true">*</span><input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+        <label>Organização <span aria-hidden="true">*</span><input name="organization" autoComplete="organization" required maxLength={200} /></label>
         <fieldset className="registration-gt-fields" aria-describedby="registration-gt-description">
         <legend>Grupos de Trabalho (GTs)</legend>
         <p id="registration-gt-description">Indique o GT de sua preferência. A alocação nos grupos está sujeita ao limite de vagas.</p>

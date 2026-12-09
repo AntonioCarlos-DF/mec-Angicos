@@ -2,7 +2,7 @@
 
 Registro preparado em **08/12/2026**, com base nas decisões desta conversa e nos arquivos do projeto. Antes de atuar, confira o estado atual dos arquivos e do Supabase: este documento registra a situação na data acima, não substitui a verificação do ambiente.
 
-**Atualização em 09/12/2026 (America/Sao_Paulo):** as quatro migrações foram aplicadas e verificadas no Supabase. A regra atual é **100 vagas confirmadas e fila de espera**, com nome, e-mail e três preferências de GT obrigatórias. O envio local de e-mails foi implementado a pedido do usuário, com remetente `eventossecadi@mec.gov.br` confirmado pelo usuário; ainda depende da chave administrativa local. A seção 14 registra o estado atual; as anteriores preservam o histórico. A URL informada pelo usuário é `https://seminario-angicos.vercel.app/`; o frontend atualizado ainda precisa ser publicado.
+**Atualização em 09/12/2026 (America/Sao_Paulo):** as cinco migrações foram aplicadas e verificadas no Supabase. A regra atual é **100 vagas confirmadas e fila de espera**, com nome, e-mail, organização e três preferências de GT obrigatórias. O envio local de e-mails foi implementado a pedido do usuário, com remetente `eventossecadi@mec.gov.br` confirmado pelo usuário; ainda depende da chave administrativa local. A seção 19 registra a atualização mais recente; as anteriores preservam o histórico. A URL informada pelo usuário é `https://seminario-angicos.vercel.app/`; o frontend atualizado ainda precisa ser publicado.
 
 ## 1. Objetivo e diretórios
 
@@ -402,3 +402,17 @@ O usuário pediu retirar participantes e mediação de todos os itens da program
 ## 18. Participantes/palestrantes temporariamente ocultos
 
 O usuário repassou o pedido de Carol Diniz para ocultar a aba de palestrantes, pois não será possível obter as fotos por enquanto. A página chamada “Participantes” neste projeto foi retirada do menu, do roteamento público e da geração do build. O componente `site/components/participant-gallery.tsx` e o arquivo `site/content/participants.ts` permanecem preservados para reativação quando a organização fornecer o material. Não reativar a aba automaticamente nem buscar fotos sem nova orientação. Publicar o novo build na Vercel para efetivar a mudança.
+
+
+## 19. 404 personalizada, Organização obrigatória e aviso de custos
+
+O usuário solicitou uma 404 própria, o campo “Organização” obrigatório após o e-mail e a frase “Os custos de participação no evento são de responsabilidade do participante.” na página de inscrições. Os três ajustes foram implementados.
+
+- `site/public/404.html` usa a identidade original (Rawline, vermelho/branco, assinatura e ilustração), funciona sem JavaScript e inclui retorno ao início e acesso à programação. O build entrega `dist/404.html`, reconhecido nativamente pela Vercel, sem rewrite geral para a home. O middleware Vite também responde com status 404 para páginas desconhecidas em dev e preview, preservando arquivos estáticos e páginas válidas. Verificados GET/HEAD, links, navegação, imagens e versões desktop/celular.
+- “Organização” é obrigatória, com até 200 caracteres. É validada no navegador e na RPC e armazenada na coluna `institution`, reutilizando a estrutura existente. A confirmação e os e-mails mostram o valor.
+- Migração local criada pela CLI: `site/supabase/migrations/20261209204836_angicos_registration_required_organization.sql`. Aplicada em `juzidoloikzdpqsclvfx` como `angicos_registration_required_organization`, versão remota `20261209205618` (UTC). A RPC agora inclui `p_organization`; a assinatura anterior sem esse parâmetro foi retirada.
+- As duas inscrições existentes foram preservadas sem organização inventada. Apenas as anteriores recebem `organization_required=false`; novas linhas recebem `true`. Idempotência compara também a organização; não é possível reutilizar o identificador com outro valor.
+- A frase sobre custos foi incluída na apresentação da página de inscrições, junto às orientações próximas ao formulário.
+- TypeScript, build e **18 testes** passaram. O teste de navegador usou PostgreSQL isolado e confirmou Organização obrigatória, bloqueio do envio vazio, persistência, confirmação e presença do aviso de custos. O teste remoto foi revertido integralmente: **2 inscrições preservadas, 98 vagas disponíveis, 0 registros de teste**, sem e-mails enviados pelo agente.
+- Advisors mantiveram os mesmos avisos de RLS sem políticas e RPCs privilegiadas públicas documentados anteriormente; desempenho sem ocorrências. RLS e permissões limitadas das RPCs foram conferidos.
+- Publicar o frontend atualizado na Vercel e reiniciar o processo local de e-mails para carregar a consulta de organização e o modelo atualizado. Nenhum commit, push, deploy ou disparo de e-mails foi feito pelo agente nesta etapa.

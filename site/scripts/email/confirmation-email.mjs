@@ -20,7 +20,8 @@ export function confirmationEmail({ registration, siteUrl }) {
     : ['Preferências de GT não informadas na inscrição original.'];
   const program = new URL('/programacao', base).href;
   const information = new URL('/informacoes', base).href;
-  const text = `Olá, ${registration.full_name}!\n\n${situation}\n\n${eventTitle}\n17 a 19 de dezembro de 2026 · Angicos/RN\n\nProtocolo: ${registration.protocol}\n\nPreferências de GT\n${preferences.join('\n')}\n\nProgramação: ${program}\nInformações: ${information}\n\nGuarde este e-mail e seu protocolo.\n\nEste é um e-mail automático. Por favor, não responda a esta mensagem.`;
+  const organization = registration.institution?.trim();
+  const text = `Olá, ${registration.full_name}!\n\n${situation}\n\n${eventTitle}\n17 a 19 de dezembro de 2026 · Angicos/RN\n\nProtocolo: ${registration.protocol}${organization ? `\nOrganização: ${organization}` : ''}\n\nPreferências de GT\n${preferences.join('\n')}\n\nProgramação: ${program}\nInformações: ${information}\n\nGuarde este e-mail e seu protocolo.\n\nEste é um e-mail automático. Por favor, não responda a esta mensagem.`;
   const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(heading)} — Angicos</title></head>
 <body style="margin:0;background:#f5f5f5;font-family:Arial,Helvetica,sans-serif;color:#252525">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
@@ -30,6 +31,7 @@ export function confirmationEmail({ registration, siteUrl }) {
 <p style="line-height:1.6">Olá, <strong>${escape(registration.full_name)}</strong>!</p><p style="line-height:1.6">${escape(situation)}</p>
 <p style="line-height:1.6"><strong>${escape(eventTitle)}</strong><br>17 a 19 de dezembro de 2026<br>Angicos · Rio Grande do Norte</p>
 <p style="padding:16px;border:1px solid #a81916;line-height:1.6;overflow-wrap:anywhere;word-break:break-all"><strong>Protocolo</strong><br>${escape(registration.protocol)}</p>
+${organization ? `<p style="line-height:1.6"><strong>Organização:</strong> ${escape(organization)}</p>` : ''}
 <h2 style="font-size:18px">Preferências de GT</h2>${preferences.map(preference => `<p style="line-height:1.6">${escape(preference)}</p>`).join('')}
 <p style="line-height:1.6"><a href="${escape(program)}" style="color:#a81916">Consultar programação</a><br><a href="${escape(information)}" style="color:#a81916">Informações do evento</a></p>
 <p style="line-height:1.6;font-size:14px">Guarde este e-mail e seu protocolo.</p>

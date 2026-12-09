@@ -14,7 +14,7 @@ export function createSupabaseStore({ url, key, client } = {}) {
   });
   return {
     async pendingEmails(email) {
-      let query = db.from('angicos_registrations').select('protocol,full_name,email,slot,waitlist_position,gt_first,gt_second,gt_third').neq('email_status', 'sent');
+      let query = db.from('angicos_registrations').select('protocol,full_name,email,institution,slot,waitlist_position,gt_first,gt_second,gt_third').neq('email_status', 'sent');
       if (email) query = query.eq('email', email);
       const { data, error } = await query.order('created_at').order('protocol').limit(email ? 1 : 100);
       if (error) throw new Error('Não foi possível consultar os e-mails pendentes no Supabase.');

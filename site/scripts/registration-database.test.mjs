@@ -8,8 +8,8 @@ test('SQL preserva inscrições existentes, protege dados e mantém 100 vagas co
   const db = new PGlite();
   const migration = await readFile(new URL('../supabase/migrations/202612080001_angicos_registrations.sql', import.meta.url), 'utf8');
   const availability = async () => (await db.query('select public.angicos_registration_availability() as result')).rows[0].result;
-  const input = (index) => [`Participante Teste ${index}`, `pessoa-${index}@example.test`, 1, 2, 3, true, randomUUID()];
-  const register = async (data) => (await db.query('select public.angicos_register($1, $2, $3::integer, $4::integer, $5::integer, $6, $7::uuid) as result', data)).rows[0].result;
+  const input = (index) => [`Participante Teste ${index}`, `pessoa-${index}@example.test`, 'Organização Teste', 1, 2, 3, true, randomUUID()];
+  const register = async (data) => (await db.query('select public.angicos_register($1, $2, $3, $4::integer, $5::integer, $6::integer, $7, $8::uuid) as result', data)).rows[0].result;
   try {
     await db.exec('create role anon; create role authenticated; create role service_role bypassrls;');
     await db.exec(migration);
@@ -37,23 +37,30 @@ test('SQL preserva inscrições existentes, protege dados e mantém 100 vagas co
     const receipt = await register(first);
     assert.equal(receipt.status, 'confirmed');
     assert.equal(receipt.waitlistPosition, null);
+    assert.equal(receipt.organization, 'Organização Teste');
     assert.deepEqual(receipt.gtChoices, [1, 2, 3]);
     assert.match(receipt.protocol, /^ANG-[A-F0-9]{32}$/);
     assert.ok(!Number.isNaN(Date.parse(receipt.createdAt)));
     assert.deepEqual(await register(first), receipt);
     assert.equal((await availability()).remaining, 98);
-    await assert.rejects(register([first[0], first[1].toUpperCase(), 1, 2, 3, true, randomUUID()]), /ANGICOS_DUPLICATE/);
+    await assert.rejects(register([first[0], first[1].toUpperCase(), first[2], 1, 2, 3, true, randomUUID()]), /ANGICOS_DUPLICATE/);
     await assert.rejects(register(['Outro nome', ...first.slice(1)]), /ANGICOS_REQUEST_REUSED/);
     await assert.rejects(register(['A', ...input(2).slice(1)]), /ANGICOS_INVALID_NAME/);
     const invalidEmail = input(2); invalidEmail[1] = 'invalido';
     await assert.rejects(register(invalidEmail), /ANGICOS_INVALID_EMAIL/);
-    const noConsent = input(2); noConsent[5] = false;
+    const noConsent = input(2); noConsent[6] = false;
     await assert.rejects(register(noConsent), /ANGICOS_CONSENT_REQUIRED/);
     for (const choices of [[null,2,3], [1,null,3], [1,2,null], [0,2,3], [1,2,13], [1,1,2]]) {
-      await assert.rejects(register([...input(2).slice(0,2), ...choices, true, randomUUID()]), /ANGICOS_INVALID_GT/);
+      await assert.rejects(register([...input(2).slice(0,3), ...choices, true, randomUUID()]), /ANGICOS_INVALID_GT/);
     }
-    const changedPreferences = [...first]; changedPreferences[2] = 4;
+    const changedPreferences = [...first]; changedPreferences[3] = 4;
     await assert.rejects(register(changedPreferences), /ANGICOS_REQUEST_REUSED/);
+    for (const organization of [null, '', '  ', 'x'.repeat(201), 'Nome\nInválido']) {
+      const invalid = input(2); invalid[2] = organization;
+      await assert.rejects(register(invalid), /ANGICOS_INVALID_ORGANIZATION/);
+    }
+    const changedOrganization = [...first]; changedOrganization[2] = 'Outra organização';
+    await assert.rejects(register(changedOrganization), /ANGICOS_REQUEST_REUSED/);
     for (let index = 2; index <= 99; index++) await register(input(index));
     assert.deepEqual(await availability(), { capacity: 100, remaining: 0, open: true, waitlistOpen: true });
     const waitingInput = input(101);
@@ -61,7 +68,7 @@ test('SQL preserva inscrições existentes, protege dados e mantém 100 vagas co
     assert.equal(waiting.status, 'waitlisted');
     assert.equal(waiting.waitlistPosition, 1);
     assert.deepEqual(await register(waitingInput), waiting);
-    await assert.rejects(register([waitingInput[0], waitingInput[1].toUpperCase(), 1, 2, 3, true, randomUUID()]), /ANGICOS_DUPLICATE/);
+    await assert.rejects(register([waitingInput[0], waitingInput[1].toUpperCase(), waitingInput[2], 1, 2, 3, true, randomUUID()]), /ANGICOS_DUPLICATE/);
     await assert.rejects(register(['Outro nome', ...waitingInput.slice(1)]), /ANGICOS_REQUEST_REUSED/);
     const secondWaiting = await register(input(102));
     assert.equal(secondWaiting.status, 'waitlisted');
@@ -78,6 +85,7 @@ test('SQL preserva inscrições existentes, protege dados e mantém 100 vagas co
     await assert.rejects(db.query("update public.angicos_registrations set waitlist_position = 1 where waitlist_position = 2"), { code: '23505' });
     await assert.rejects(db.query("insert into public.angicos_registrations (request_key,slot,full_name,email,consent_at) values (gen_random_uuid(), 1,'Sem GT','sem-gt@example.test',now())"), { code: '23514' });
     await assert.rejects(db.query('select public.angicos_register($1,$2,$3,$4,$5::uuid)', legacyInput), { code: '42883' });
+    await assert.rejects(db.query("update public.angicos_registrations set institution = '' where request_key=$1", [first[7]]), { code: '23514' });
     assert.equal((await db.query("select has_table_privilege('authenticated', 'public.angicos_registrations', 'select') as allowed")).rows[0].allowed, false);
   } finally { await db.close(); }
 });
