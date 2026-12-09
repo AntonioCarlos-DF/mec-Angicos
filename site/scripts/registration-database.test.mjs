@@ -1,0 +1,73 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { readFile, readdir } from 'node:fs/promises';
+import { PGlite } from '@electric-sql/pglite';
+
+test('SQL preserva inscrições existentes, protege dados e mantém 100 vagas com fila de espera ordenada', async () => {
+  const db = new PGlite();
+  const migration = await readFile(new URL('../supabase/migrations/202612080001_angicos_registrations.sql', import.meta.url), 'utf8');
+  const availability = async () => (await db.query('select public.angicos_registration_availability() as result')).rows[0].result;
+  const input = (index) => [`Participante Teste ${index}`, `pessoa-${index}@example.test`, 'Instituição de teste', true, randomUUID()];
+  const register = async (data) => (await db.query('select public.angicos_register($1, $2, $3, $4, $5::uuid) as result', data)).rows[0].result;
+  try {
+    await db.exec('create role anon; create role authenticated;');
+    await db.exec(migration);
+    await db.exec(migration);
+    const legacyInput = input('existente');
+    const legacyReceipt = await register(legacyInput);
+    const files = (await readdir(new URL('../supabase/migrations/', import.meta.url))).filter(name => name.endsWith('.sql')).sort();
+    for (const file of files.slice(1)) {
+      await db.exec(await readFile(new URL('../supabase/migrations/' + file, import.meta.url), 'utf8'));
+    }
+    const preserved = await register(legacyInput);
+    assert.equal(preserved.protocol, legacyReceipt.protocol);
+    assert.equal(preserved.createdAt, legacyReceipt.createdAt);
+    assert.equal(preserved.status, 'confirmed');
+    assert.equal(preserved.waitlistPosition, null);
+    assert.equal((await db.query("select relrowsecurity from pg_class where oid = 'public.angicos_registrations'::regclass")).rows[0].relrowsecurity, true);
+    await db.exec('set role anon;');
+    assert.deepEqual(await availability(), { capacity: 100, remaining: 99, open: true, waitlistOpen: true });
+    await assert.rejects(db.query('select * from public.angicos_registrations'), { code: '42501' });
+    await assert.rejects(db.query('delete from public.angicos_registrations'), { code: '42501' });
+    await assert.rejects(db.query("insert into public.angicos_registrations (request_key, slot, full_name, email, consent_at) values (gen_random_uuid(), 1, 'Tentativa', 'teste@example.test', now())"), { code: '42501' });
+    const first = input(1);
+    const receipt = await register(first);
+    assert.equal(receipt.status, 'confirmed');
+    assert.equal(receipt.waitlistPosition, null);
+    assert.match(receipt.protocol, /^ANG-[A-F0-9]{32}$/);
+    assert.ok(!Number.isNaN(Date.parse(receipt.createdAt)));
+    assert.deepEqual(await register(first), receipt);
+    assert.equal((await availability()).remaining, 98);
+    await assert.rejects(register([first[0], first[1].toUpperCase(), first[2], true, randomUUID()]), /ANGICOS_DUPLICATE/);
+    await assert.rejects(register(['Outro nome', ...first.slice(1)]), /ANGICOS_REQUEST_REUSED/);
+    await assert.rejects(register(['A', ...input(2).slice(1)]), /ANGICOS_INVALID_NAME/);
+    const invalidEmail = input(2); invalidEmail[1] = 'invalido';
+    await assert.rejects(register(invalidEmail), /ANGICOS_INVALID_EMAIL/);
+    const noConsent = input(2); noConsent[3] = false;
+    await assert.rejects(register(noConsent), /ANGICOS_CONSENT_REQUIRED/);
+    for (let index = 2; index <= 99; index++) await register(input(index));
+    assert.deepEqual(await availability(), { capacity: 100, remaining: 0, open: true, waitlistOpen: true });
+    const waitingInput = input(101);
+    const waiting = await register(waitingInput);
+    assert.equal(waiting.status, 'waitlisted');
+    assert.equal(waiting.waitlistPosition, 1);
+    assert.deepEqual(await register(waitingInput), waiting);
+    await assert.rejects(register([waitingInput[0], waitingInput[1].toUpperCase(), '', true, randomUUID()]), /ANGICOS_DUPLICATE/);
+    await assert.rejects(register(['Outro nome', ...waitingInput.slice(1)]), /ANGICOS_REQUEST_REUSED/);
+    const secondWaiting = await register(input(102));
+    assert.equal(secondWaiting.status, 'waitlisted');
+    assert.equal(secondWaiting.waitlistPosition, 2);
+    assert.deepEqual(await availability(), { capacity: 100, remaining: 0, open: true, waitlistOpen: true });
+    assert.deepEqual(await register(first), receipt);
+    await db.exec('reset role;');
+    assert.equal((await db.query('select count(slot)::int as count from public.angicos_registrations')).rows[0].count, 100);
+    await assert.rejects(db.query("insert into public.angicos_registrations (request_key, slot, full_name, email, consent_at) values (gen_random_uuid(), 101, 'Tentativa administrativa', 'limite@example.test', now())"), { code: '23514' });
+    assert.equal((await db.query('select count(*)::int as count from public.angicos_registrations')).rows[0].count, 102);
+    await assert.rejects(db.query("insert into public.angicos_registrations (request_key, full_name, email, consent_at) values (gen_random_uuid(), 'Sem situação', 'sem-situacao@example.test', now())"), { code: '23514' });
+    await assert.rejects(db.query("update public.angicos_registrations set waitlist_position = 3 where slot = 1"), { code: '23514' });
+    await assert.rejects(db.query("update public.angicos_registrations set waitlist_position = 0 where waitlist_position = 1"), { code: '23514' });
+    await assert.rejects(db.query("update public.angicos_registrations set waitlist_position = 1 where waitlist_position = 2"), { code: '23505' });
+    assert.equal((await db.query("select has_table_privilege('authenticated', 'public.angicos_registrations', 'select') as allowed")).rows[0].allowed, false);
+  } finally { await db.close(); }
+});

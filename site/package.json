@@ -1,0 +1,33 @@
+{
+  "name": "angicos-educacao-popular",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "dev:web": "vite --host 127.0.0.1",
+    "build": "vite build && node scripts/create-pages.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "start": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-isolation=none scripts/site.test.mjs scripts/registration-client.test.mjs scripts/registration-database.test.mjs",
+    "supabase:check": "node --env-file-if-exists=.env.local --env-file-if-exists=.env scripts/check-supabase.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "lucide-react": "0.344.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/react": "18.3.11",
+    "@types/react-dom": "18.3.0",
+    "esbuild": "0.21.5",
+    "typescript": "5.6.3",
+    "vite": "5.4.8"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

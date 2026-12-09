@@ -1,0 +1,238 @@
+[
+  {
+    "id": "2026-12-17",
+    "day": 17,
+    "weekday": "Quinta-feira",
+    "activities": [
+      {
+        "id": "dia-17-1",
+        "time": "8h às 10h",
+        "title": "Chegada e credenciamento dos participantes",
+        "location": "UFERSA",
+        "locationPending": false,
+        "participants": []
+      },
+      {
+        "id": "dia-17-2",
+        "time": "10h às 12h",
+        "title": "Mesa temática 1: A Educação Popular no fortalecimento dos territórios",
+        "location": "Quadra UFERSA",
+        "locationPending": false,
+        "participants": [
+          "Gilmar Mauro - Direção Nacional MST",
+          "Carlos Kalunga",
+          "Cacique Babau",
+          "Fabiana Rodrigues de Sousa"
+        ]
+      },
+      {
+        "id": "dia-17-3",
+        "time": "12h às 14h",
+        "title": "Almoço",
+        "location": "UFERSA e Restaurante Universitário",
+        "locationPending": false,
+        "participants": []
+      },
+      {
+        "id": "dia-17-4",
+        "time": "14h às 16h30",
+        "title": "Exibição e debate do filme Lendo o Mundo: a experiência freireana em Angicos",
+        "location": "Auditório da UFERSA",
+        "locationPending": false,
+        "participants": [
+          "Convidada: Juliana Rocha"
+        ]
+      },
+      {
+        "id": "dia-17-5",
+        "time": "16h30 às 17h",
+        "title": "Coffee break",
+        "location": "Foyer do Auditório",
+        "locationPending": true,
+        "participants": []
+      },
+      {
+        "id": "dia-17-6",
+        "time": "18h às 20h",
+        "title": "Conferência de abertura: Por um Plano de Desenvolvimento da Educação Popular para a Política Educacional (PDEPoP 2027–2030)",
+        "location": "Praça do Centro da cidade",
+        "locationPending": false,
+        "participants": [
+          "Zara Figueiredo - Secretária da SECADI/MEC",
+          "Fátima Bezerra - Governadora do Estado do Rio Grande do Norte",
+          "Socorro Batista - Secretária de Estado de Educação, do Esporte e do Lazer do Rio Grande do Norte",
+          "Rodrigo Nogueira de Codes - Reitor da UFERSA",
+          "José Arnóbio de Araújo Filho - Reitor do IFRN",
+          "Miguel Pinheiro Neto - prefeito de Angicos"
+        ]
+      },
+      {
+        "id": "dia-17-7",
+        "time": "20h",
+        "title": "Jantar",
+        "location": "UFERSA e Restaurante Universitário",
+        "locationPending": false,
+        "participants": []
+      }
+    ]
+  },
+  {
+    "id": "2026-12-18",
+    "day": 18,
+    "weekday": "Sexta-feira",
+    "activities": [
+      {
+        "id": "dia-18-1",
+        "time": "8h às 10h",
+        "title": "Cerimônia de entrega da Medalha Paulo Freire",
+        "location": "Praça do Centro da cidade",
+        "locationPending": false,
+        "participants": []
+      },
+      {
+        "id": "dia-18-2",
+        "time": "10h30 às 11h",
+        "title": "Coffee break",
+        "location": "Salas dos GT's UFERSA",
+        "locationPending": false,
+        "participants": []
+      },
+      {
+        "id": "dia-18-3",
+        "time": "11h às 12h30",
+        "title": "Sessão 1 de discussão temática em Grupos de Trabalho (GTs) simultâneos",
+        "location": "Salas de aula da UFERSA",
+        "locationPending": false,
+        "participants": []
+      },
+      {
+        "id": "dia-18-4",
+        "time": "12h30 às 14h",
+        "title": "Almoço",
+        "location": "UFERSA",
+        "locationPending": false,
+        "participants": []
+      },
+      {
+        "id": "dia-18-5",
+        "time": "14h às 17h",
+        "title": "Sessão 2 de discussão temática em Grupos de Trabalho (GTs) simultâneos",
+        "location": "Salas de aula da UFERSA",
+        "locationPending": false,
+        "participants": []
+      },
+      {
+        "id": "dia-18-6",
+        "time": "17h às 18h",
+        "title": "Coffee break",
+        "location": "Quadra UFERSA",
+        "locationPending": false,
+        "participants": []
+      },
+      {
+        "id": "dia-18-7",
+        "time": "18h às 19h30",
+        "title": "Mesa temática 2: Estado e movimentos sociais – participação social na construção e implementação das políticas educacionais",
+        "location": "Quadra UFERSA",
+        "locationPending": false,
+        "participants": [
+          "João Pedro Stédile - Direção Nacional MST",
+          "Nita Freire - Educadora Popular, viúva de Paulo Freire",
+          "Fernanda",
+          "Danilo Streck - Coordenador da Cátedra UNESCO de Educação para Cidadania Global e Justiça Socioambiental",
+          "Roberta Pontes - Diretora da UBES",
+          "Mediação: Zara Figueiredo"
+        ]
+      },
+      {
+        "id": "dia-18-8",
+        "time": "19h30",
+        "title": "Jantar",
+        "location": "UFERSA e Restaurante Universitário",
+        "locationPending": false,
+        "participants": []
+      }
+    ]
+  },
+  {
+    "id": "2026-12-19",
+    "day": 19,
+    "weekday": "Sábado",
+    "activities": [
+      {
+        "id": "dia-19-1",
+        "time": "8h30 às 10h",
+        "title": "Mesa temática 3: Educação Popular como política de Estado – institucionalização, governança e financiamento",
+        "location": "Quadra UFERSA",
+        "locationPending": false,
+        "participants": [
+          "Sérgio Haddad - Ação Educativa",
+          "Ivoneide Bezerra - Professora IFRN",
+          "Alexandre Schneider",
+          "Pedro Pontual - Diretor de Educação Popular da Secretaria Nacional de Participação Social"
+        ]
+      },
+      {
+        "id": "dia-19-2",
+        "time": "10h às 10h30",
+        "title": "Coffee break",
+        "location": "",
+        "locationPending": false,
+        "participants": []
+      },
+      {
+        "id": "dia-19-3",
+        "time": "10h30 às 12h30",
+        "title": "Sessão 3 de discussão temática em Grupos de Trabalho (GTs) simultâneos – síntese das discussões e entrega dos relatórios",
+        "location": "Salas de aula da UFERSA",
+        "locationPending": false,
+        "participants": []
+      },
+      {
+        "id": "dia-19-4",
+        "time": "12h30 às 14h",
+        "title": "Almoço",
+        "location": "UFERSA e Restaurante Universitário",
+        "locationPending": false,
+        "participants": []
+      },
+      {
+        "id": "dia-19-5",
+        "time": "14h às 16h",
+        "title": "Mesa temática 4: Educação Popular e desigualdades educacionais",
+        "location": "Quadra UFERSA",
+        "locationPending": false,
+        "participants": [
+          "Mariana Rosa",
+          "Kelli Mafort - Secretária Executiva da Secretaria-Geral da Presidência",
+          "Marlene",
+          "Douglas Belchior - fundador da Uneafro Brasil"
+        ]
+      },
+      {
+        "id": "dia-19-6",
+        "time": "16h às 16h30",
+        "title": "Coffee break",
+        "location": "Quadra UFERSA",
+        "locationPending": false,
+        "participants": []
+      },
+      {
+        "id": "dia-19-7",
+        "time": "17h30 às 19h",
+        "title": "Cerimônia de encerramento, com posse das comissões e leitura da Carta de Angicos",
+        "location": "Praça do Centro da cidade",
+        "locationPending": false,
+        "participants": []
+      },
+      {
+        "id": "dia-19-8",
+        "time": "19h30",
+        "title": "Jantar",
+        "location": "UFERSA e Restaurante Universitário",
+        "locationPending": false,
+        "participants": []
+      }
+    ]
+  }
+]

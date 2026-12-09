@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, access, readdir } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { pageFromUrl, staticPageRoute, pageHref } from '../components/site-navigation.ts';
+import { sitePages, eventTitle } from '../content/pages.ts';
+
+const root = new URL('../', import.meta.url);
+
+test('páginas de Angicos aceitam acesso direto, links portáteis e URLs HTML canônicas', () => {
+  for (const page of sitePages) {
+    const path = page === 'inicio' ? '/' : `/${page}`;
+    assert.equal(pageFromUrl(new URL(path, 'https://example.test')), page);
+    assert.equal(pageFromUrl(new URL(pageHref(page, '', true), 'file:///tmp/index.html')), page);
+    assert.equal(staticPageRoute(new URL(path, 'https://example.test')).file, page === 'inicio' ? 'index.html' : `${page}.html`);
+    if (page !== 'inicio') assert.equal(staticPageRoute(new URL(`/${page}.html?origem=link`, 'https://example.test')).redirect, `/${page}?origem=link`);
+  }
+});
+
+test('páginas e integrações do evento anterior não fazem parte da nova aplicação', async () => {
+  for (const path of ['/guia-ouro-preto', '/trabalhos', '/ebooks', '/palestrantes', '/totem']) {
+    assert.equal(pageFromUrl(new URL(path, 'https://example.test')), null);
+    assert.equal(staticPageRoute(new URL(path, 'https://example.test')), null);
+  }
+  for (const name of ['api', 'server', 'preview.html']) {
+    await assert.rejects(access(new URL(name, root)), { code: 'ENOENT' });
+  }
+  const files = ['index.html', 'content/event.ts', 'components/event-site.tsx', 'package.json', 'package-lock.json', 'vite.config.ts'];
+  for (const name of files) {
+    const content = await readFile(new URL(name, root), 'utf8');
+    assert.doesNotMatch(content, /h2e|ouro.preto|ufop|seminarioh2e|hip.hop.educacao/i, name);
+  }
+});
+
+test('a programação preserva os três dias, as sessões de GT e os locais pendentes', async () => {
+  const program = JSON.parse(await readFile(new URL('content/program.json', root), 'utf8'));
+  assert.deepEqual(program.map(day => day.id), ['2026-12-17', '2026-12-18', '2026-12-19']);
+  const activities = program.flatMap(day => day.activities);
+  assert.equal(activities.length, 23);
+  assert.equal(new Set(activities.map(a => a.id)).size, activities.length);
+  assert.equal(activities.filter(a => /Sessão [123] de discussão/.test(a.title)).length, 3);
+  assert.ok(activities.find(a => a.title.includes('Carta de Angicos')));
+  assert.ok(activities.find(a => a.locationPending && a.location === 'Foyer do Auditório'));
+  assert.ok(activities.some(a => a.location === ''));
+  assert.ok(activities.every(a => a.participants.every(p => !/ - cargo$/.test(p))));
+});
+
+test('a identidade pública contém apenas os materiais de Angicos e seus arquivos estão presentes', async () => {
+  const images = await readdir(new URL('public/images', root));
+  assert.deepEqual(images, ['angicos']);
+  const names = await readdir(new URL('public/images/angicos', root));
+  assert.equal(names.filter(name => name.endsWith('.svg')).length, 16);
+  for (const name of ['regua-logos.png', 'regua-logos-transparente.png']) await access(new URL(`public/images/angicos/${name}`, root));
+  const html = await readFile(new URL('index.html', root), 'utf8');
+  assert.ok(html.includes(`<title>${eventTitle}</title>`));
+});
+
+test('documentos de trabalho internos não são publicados e apenas o documento configurado pode ser disponibilizado', async () => {
+  const files = await readdir(fileURLToPath(new URL('public', root)), { recursive: true });
+  const participation = JSON.parse(await readFile(new URL('content/participation.json', root), 'utf8'));
+  assert.ok(files.every(name => !/\.(md|docx?|zip)$/i.test(name)));
+  const pdfs = files.filter(name => /\.pdf$/i.test(name));
+  assert.deepEqual(pdfs, participation.document ? [participation.document.url.replace(/^\//, '')] : []);
+});
