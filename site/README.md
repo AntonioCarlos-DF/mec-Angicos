@@ -155,3 +155,8 @@ A página `/participantes` reúne os convidados indicados na programação preli
 `content/participants.ts` contém `participantPhotos`, que associa o nome da pessoa a `src`, `width`, `height`, `credit` e, opcionalmente, `position` e `sourceUrl`. As fotos devem ficar em `public/images/angicos/participantes/`, com nomes de arquivo em minúsculas e hífens. Use somente retratos identificados para os convidados de Angicos, preservando os créditos e a fonte. Não copiar automaticamente as fotos do evento anterior.
 
 No momento, não foram fornecidas fotos de participantes entre os materiais de Angicos. Os cartões exibem iniciais e “Foto a divulgar” quando não existe imagem ou ela falha. A página está preparada, mas a inclusão dos retratos depende de o usuário indicar a pasta/ZIP ou as fontes a utilizar. Nomes incompletos permanecem conforme o documento; não completar identidades por suposição.
+
+
+## Exibição simplificada de programação e GTs
+
+A pedido do usuário, a programação pública apresenta horário, título da atividade e local, sem participantes ou mediação, inclusive na impressão. A busca considera somente atividade e local. Na página de GTs, cada item contém apenas número e título, sem expansão, coordenação, local ou texto complementar; a busca usa somente o número e o nome do GT. A lista de opções do formulário mantém os 12 temas. Os documentos originais e os dados de referência foram preservados.

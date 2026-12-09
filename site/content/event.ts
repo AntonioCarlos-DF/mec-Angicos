@@ -18,7 +18,7 @@ export const event = {
 };
 export const questions = [
   { title: 'Quando e onde acontece o Seminário?', answer: 'A programação está organizada para os dias 17, 18 e 19 de dezembro de 2026, em Angicos, no Rio Grande do Norte. As atividades se distribuem entre a UFERSA e a praça do centro da cidade. Consulte o local indicado em cada atividade.' },
-  { title: 'A programação já é definitiva?', answer: 'A programação apresentada é preliminar e está sujeita a ajustes. Os locais, participantes e coordenações seguem o documento de programação do evento. Informações ainda não definidas serão atualizadas neste site.' },
+  { title: 'A programação já é definitiva?', answer: 'A programação apresentada é preliminar e está sujeita a ajustes. As atividades e os locais seguem o documento de programação do evento. Informações ainda não definidas serão atualizadas neste site.' },
   { title: 'Como participar dos Grupos de Trabalho?', answer: 'O Seminário prevê três sessões de discussão em GTs simultâneos, nos dias 18 e 19 de dezembro, em salas de aula da UFERSA. As orientações de participação e a distribuição das salas ainda serão divulgadas.' },
   { title: 'Onde encontro informações sobre inscrições?', answer: 'A página Inscrições deste site reúne o formulário e a disponibilidade de vagas. As primeiras 100 inscrições recebem vaga confirmada; as seguintes entram na fila de espera, por ordem de inscrição. Estar na fila não garante participação: é preciso haver liberação de vaga e confirmação pela organização. Após concluir o envio, confira sua situação e guarde seu protocolo. O comprovante da inscrição será enviado por e-mail; confira também a pasta de spam. O credenciamento está previsto para 17 de dezembro, das 8h às 10h, na UFERSA.' },
 ];

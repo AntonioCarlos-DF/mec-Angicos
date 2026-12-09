@@ -392,3 +392,8 @@ Foi preparada `/participantes`, adicionada ao menu, com busca por nome, cartões
 O mapa `participantPhotos` está vazio: **nenhum retrato foi incluído nem reaproveitado do H2E**. Os cartões mostram iniciais e “Foto a divulgar”, inclusive em caso de falha da imagem. Quando o usuário indicar os arquivos/fontes, colocar as fotos em `site/public/images/angicos/participantes/` e preencher caminho, dimensões e crédito no mapa, conferindo as identidades. A pergunta sobre a pasta/ZIP ou busca em fontes oficiais foi apresentada ao usuário e continua necessária para concluir a galeria de fotos.
 
 TypeScript, build e os seis testes de conteúdo/rotas passaram, incluindo a nova rota e consistência dos participantes com a agenda. O estado é de estrutura pronta e retratos pendentes; não declarar que as fotos foram adicionadas. Não foi feito deploy pelo agente.
+
+
+## 17. Programação e GTs simplificados para publicação
+
+O usuário pediu retirar participantes e mediação de todos os itens da programação, por haver mudanças e falta de confirmação para publicação. A agenda agora mostra somente horário, título e local, inclusive na impressão, e sua busca não indexa os nomes das pessoas. Na página dos GTs, os itens mostram apenas número e título; coordenações, locais, explicações e controles de expansão foram retirados. A busca de GTs considera apenas número/nome. A lista de escolhas da inscrição permanece com os mesmos 12 temas. Dados e materiais de referência foram preservados. Essa solicitação tratou das páginas Programação e Grupos de Trabalho; não removeu a página Participantes nem o Comitê Científico.

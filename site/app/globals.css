@@ -181,11 +181,6 @@
   .activity h3 { font-size: 1.25rem; line-height: 1.4; max-width: 850px; }
   .activity-location { display: flex; align-items: baseline; gap: 7px; font-size: .9375rem; color: var(--muted); margin-top: 12px; }
   .activity-location svg { width: 16px; height: 16px; flex-shrink: 0; align-self: center; }
-  .participants { margin-top: 14px; font-size: .9375rem; }
-  .participants summary { display: flex; width: fit-content; gap: 8px; align-items: center; color: var(--red); font-weight: 600; }
-  .participants summary svg { width: 17px; height: 17px; }
-  .participants ul { padding-left: 20px; margin-top: 12px; color: var(--muted); }
-  .participants li + li { margin-top: 6px; }
   .agenda-footnote { margin-top: 30px; font-size: .9375rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
   .groups-introduction { display: flex; align-items: start; justify-content: space-between; gap: 40px; margin-bottom: 30px; }
   .groups-introduction h2 { font-size: 2rem; margin-bottom: 20px; }
@@ -194,13 +189,10 @@
   .groups-search { max-width: 680px; margin-top: 35px; }
   .group { border-top: 1px solid var(--line); }
   .group:last-child { border-bottom: 1px solid var(--line); }
-  .group summary { display: flex; gap: 30px; align-items: center; padding-block: 24px; }
+  .group-heading { display: flex; gap: 30px; align-items: center; padding-block: 24px; }
   .group-number { flex-shrink: 0; display: grid; place-items: center; width: 75px; height: 44px; border: 1px solid #a8191640; color: var(--red); font-size: .9375rem; font-weight: 700; }
   .group h3 { flex: 1; line-height: 1.4; }
-  .group summary > svg { flex-shrink: 0; width: 21px; height: 21px; color: var(--red); }
   details[open] > summary > svg { transform: rotate(180deg); }
-  .group-content { padding: 0 55px 30px 105px; }
-  .group-content p { margin-top: 12px; font-size: 1rem; }
   .committee-introduction { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; margin-bottom: 42px; }
   .committee-introduction p { color: var(--muted); }
   .committee-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 36px; padding: 0; list-style: none; }
@@ -339,11 +331,9 @@
     .agenda-day-title span { display: block; margin: 8px 0 0; }
     .activity { grid-template-columns: 1fr; gap: 10px; padding-block: 24px; }
     .activity h3 { font-size: 1.125rem; }
-    .group summary { gap: 14px; align-items: start; }
+    .group-heading { gap: 14px; align-items: start; }
     .group-number { width: 55px; height: 36px; font-size: .8125rem; }
     .group h3 { font-size: 1.0625rem; }
-    .group summary > svg { width: 18px; margin-top: 6px; }
-    .group-content { padding: 0 0 25px; }
     .committee-list { grid-template-columns: 1fr; }
     .faq { margin-top: 65px; }
     .faq summary { font-size: 1.0625rem; }
@@ -359,10 +349,8 @@
     .section, .page-heading { padding: 15px 0; color: black; background: white; }
     .agenda-interactive { display: none !important; }
     .print-program { display: block; }
-    .participants ul { display: block !important; }
     .activity { break-inside: avoid; padding-block: 12px; }
     .agenda-day-title { break-after: avoid; }
-    .participants summary { display: none; }
     h1 { font-size: 24pt; }
     .activity h3 { font-size: 12pt; }
     a { text-decoration: none; }
