@@ -76,13 +76,17 @@ export default function RegistrationForm() {
         <legend className="sr-only">Dados para inscrição</legend>
         <label>Nome completo <span aria-hidden="true">*</span><input name="fullName" autoComplete="name" required minLength={3} maxLength={160} /></label>
         <label>E-mail <span aria-hidden="true">*</span><input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-        {['GT que quer participar (1ª opção)', 'Segunda opção de GT', 'Terceira opção de GT'].map((label, index) => <label key={label}>{label} <span aria-hidden="true">*</span>
+        <fieldset className="registration-gt-fields" aria-describedby="registration-gt-description">
+        <legend>Grupos de Trabalho (GTs)</legend>
+        <p id="registration-gt-description">Indique o GT de sua preferência. A alocação nos grupos está sujeita ao limite de vagas.</p>
+        {['Primeira opção de GT', 'Segunda opção de GT', 'Terceira opção de GT'].map((label, index) => <label key={label}>{label} <span aria-hidden="true">*</span>
           <select name={`gtChoice${index + 1}`} required value={gtChoices[index]} onChange={event => setGtChoices(previous => previous.map((value, position) => position === index ? event.target.value : value))}>
             <option value="">Selecione um GT</option>
             {groups.map(group => <option key={group.number} value={group.number} disabled={gtChoices.some((value, position) => position !== index && value === String(group.number))}>GT {group.number} — {group.title}</option>)}
           </select>
         </label>)}
         <p className="form-note">Escolha três GTs diferentes, em ordem de preferência.</p>
+        </fieldset>
         <label className="consent-field"><input type="checkbox" name="consent" required /><span>Concordo com o uso dos dados informados pela organização para gerenciar minha inscrição e participação neste evento.</span></label>
         <p className="form-note">Os campos com * são obrigatórios. Uma inscrição por e-mail. As primeiras {participation.capacity} inscrições recebem vaga confirmada; as seguintes entram na fila de espera. Confira sua situação após o envio.</p>
         <button type="submit" className="button button-red">{pending ? 'Enviando inscrição…' : availability?.remaining === 0 ? 'Entrar na fila de espera' : 'Fazer inscrição'}</button>

@@ -150,6 +150,9 @@
   .registration-availability .button { margin-top: 15px; }
   .registration-panel fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
   .registration-panel label { display: block; font-size: 1rem; font-weight: 600; margin-bottom: 22px; }
+  .registration-panel .registration-gt-fields { margin-top: 30px; }
+  .registration-gt-fields legend { padding: 0; margin-bottom: 12px; font-size: 1.25rem; font-weight: 800; line-height: 1.3; }
+  .registration-gt-fields > p:first-of-type { margin-bottom: 24px; font-size: 1rem; color: var(--muted); }
   .registration-panel input:not([type=checkbox]), .registration-panel select { display: block; width: 100%; min-width: 0; padding: 12px; border: 1px solid var(--muted); border-radius: 3px; font: inherit; font-weight: 400; background: white; color: var(--ink); margin-top: 8px; }
   .registration-panel input:disabled, .registration-panel select:disabled { background: #f4f4f4; }
   .registration-panel .optional, .form-note { font-size: .875rem; color: var(--muted); font-weight: 400; }
