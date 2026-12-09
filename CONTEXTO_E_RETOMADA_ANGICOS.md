@@ -397,3 +397,8 @@ TypeScript, build e os seis testes de conteúdo/rotas passaram, incluindo a nova
 ## 17. Programação e GTs simplificados para publicação
 
 O usuário pediu retirar participantes e mediação de todos os itens da programação, por haver mudanças e falta de confirmação para publicação. A agenda agora mostra somente horário, título e local, inclusive na impressão, e sua busca não indexa os nomes das pessoas. Na página dos GTs, os itens mostram apenas número e título; coordenações, locais, explicações e controles de expansão foram retirados. A busca de GTs considera apenas número/nome. A lista de escolhas da inscrição permanece com os mesmos 12 temas. Dados e materiais de referência foram preservados. Essa solicitação tratou das páginas Programação e Grupos de Trabalho; não removeu a página Participantes nem o Comitê Científico.
+
+
+## 18. Participantes/palestrantes temporariamente ocultos
+
+O usuário repassou o pedido de Carol Diniz para ocultar a aba de palestrantes, pois não será possível obter as fotos por enquanto. A página chamada “Participantes” neste projeto foi retirada do menu, do roteamento público e da geração do build. O componente `site/components/participant-gallery.tsx` e o arquivo `site/content/participants.ts` permanecem preservados para reativação quando a organização fornecer o material. Não reativar a aba automaticamente nem buscar fotos sem nova orientação. Publicar o novo build na Vercel para efetivar a mudança.

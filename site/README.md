@@ -20,7 +20,7 @@ npm run build
 npm run preview
 ```
 
-O build gera `dist/` com a página inicial e as páginas `/sobre`, `/programacao`, `/participantes`, `/grupos-de-trabalho`, `/comite-cientifico`, `/documento-orientador`, `/inscricoes` e `/informacoes`.
+O build gera `dist/` com a página inicial e as páginas `/sobre`, `/programacao`, `/grupos-de-trabalho`, `/comite-cientifico`, `/documento-orientador`, `/inscricoes` e `/informacoes`.
 
 `npm run dev` serve o desenvolvimento; `npm run preview` confere o build estático. O formulário usa o SDK do Supabase diretamente no navegador. A hospedagem na Vercel não exige servidor Node permanente nem funções locais de API.
 
@@ -148,9 +148,11 @@ O diário grava e sincroniza uma marca `sending` antes da chamada SMTP e `accept
 O remetente e o endereço de respostas estão configurados como `eventossecadi@mec.gov.br`. O envio real ainda depende de preencher a chave administrativa local e confirmar a autorização do relay para esse remetente. Nenhum processo de envio ficou rodando nesta implementação.
 
 
-## Participantes e retratos
+## Participantes e retratos — temporariamente ocultos
 
-A página `/participantes` reúne os convidados indicados na programação preliminar, com busca por nome (sem diferenciar acentos) e link para a atividade. A lista deriva de `content/program.json`, sem repetir uma pessoa por aparecer em mais de uma atividade. Não utiliza os dados pessoais do banco de inscrições.
+A pedido do usuário e de Carol Diniz, a página foi retirada do menu, das rotas públicas e do build enquanto não há fotos confirmadas. O componente e os dados foram preservados para reativação futura.
+
+A estrutura preservada de `/participantes` reúne os convidados indicados na programação preliminar, com busca por nome (sem diferenciar acentos) e link para a atividade. A lista deriva de `content/program.json`, sem repetir uma pessoa por aparecer em mais de uma atividade. Não utiliza os dados pessoais do banco de inscrições.
 
 `content/participants.ts` contém `participantPhotos`, que associa o nome da pessoa a `src`, `width`, `height`, `credit` e, opcionalmente, `position` e `sourceUrl`. As fotos devem ficar em `public/images/angicos/participantes/`, com nomes de arquivo em minúsculas e hífens. Use somente retratos identificados para os convidados de Angicos, preservando os créditos e a fonte. Não copiar automaticamente as fotos do evento anterior.
 

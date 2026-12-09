@@ -6,7 +6,6 @@ import { pageHref, sitePages, type SitePage } from './site-navigation';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from './site-ui';
 import InstitutionalBrands from './institutional-brands';
 import RegistrationForm from './registration-form';
-import ParticipantGallery from './participant-gallery';
 import participation from '../content/participation.json';
 
 const artwork = (number: string) => `/images/angicos/ElementosAngicos-${number}.svg`;
@@ -119,5 +118,5 @@ function Registrations() {
 }
 
 export default function EventSite({ page }: { page: SitePage }) {
-  return <><a className="skip-link" href="#conteudo">Pular para o conteúdo</a><Header page={page} /><main id="conteudo" key={page}>{page === 'inicio' ? <Home /> : page === 'sobre' ? <About /> : page === 'programacao' ? <Program /> : page === 'participantes' ? <><PageHeading page="participantes" description="Conheça as pessoas indicadas na programação do Seminário de Angicos." /><ParticipantGallery /></> : page === 'grupos-de-trabalho' ? <WorkingGroups /> : page === 'comite-cientifico' ? <Committee /> : page === 'documento-orientador' ? <GuidingDocument /> : page === 'inscricoes' ? <Registrations /> : <Information />}</main><Footer /></>;
+  return <><a className="skip-link" href="#conteudo">Pular para o conteúdo</a><Header page={page} /><main id="conteudo" key={page}>{page === 'inicio' ? <Home /> : page === 'sobre' ? <About /> : page === 'programacao' ? <Program /> : page === 'grupos-de-trabalho' ? <WorkingGroups /> : page === 'comite-cientifico' ? <Committee /> : page === 'documento-orientador' ? <GuidingDocument /> : page === 'inscricoes' ? <Registrations /> : <Information />}</main><Footer /></>;
 }
