@@ -2,7 +2,7 @@
 
 Registro preparado em **08/12/2026**, com base nas decisões desta conversa e nos arquivos do projeto. Antes de atuar, confira o estado atual dos arquivos e do Supabase: este documento registra a situação na data acima, não substitui a verificação do ambiente.
 
-**Atualização em 09/12/2026 (America/Sao_Paulo):** as cinco migrações foram aplicadas e verificadas no Supabase. A regra atual é **100 vagas confirmadas e fila de espera**, com nome, e-mail, organização e três preferências de GT obrigatórias. O envio local de e-mails foi implementado a pedido do usuário, com remetente `eventossecadi@mec.gov.br` confirmado pelo usuário; ainda depende da chave administrativa local. A seção 19 registra a atualização mais recente; as anteriores preservam o histórico. A URL informada pelo usuário é `https://seminario-angicos.vercel.app/`; o frontend atualizado ainda precisa ser publicado.
+**Atualização em 09/12/2026 (America/Sao_Paulo):** as cinco migrações foram aplicadas e verificadas no Supabase. A regra atual é **100 vagas confirmadas e fila de espera**, com nome, e-mail, organização e três preferências de GT obrigatórias. O envio local de e-mails foi implementado a pedido do usuário, com remetente `eventossecadi@mec.gov.br` confirmado pelo usuário; ainda depende da chave administrativa local. A seção 20 registra a atualização mais recente, incluindo a retirada do PDF da área pública; as anteriores preservam o histórico. A URL informada pelo usuário é `https://seminario-angicos.vercel.app/`; o frontend atualizado ainda precisa ser publicado.
 
 ## 1. Objetivo e diretórios
 
@@ -416,3 +416,14 @@ O usuário solicitou uma 404 própria, o campo “Organização” obrigatório 
 - TypeScript, build e **18 testes** passaram. O teste de navegador usou PostgreSQL isolado e confirmou Organização obrigatória, bloqueio do envio vazio, persistência, confirmação e presença do aviso de custos. O teste remoto foi revertido integralmente: **2 inscrições preservadas, 98 vagas disponíveis, 0 registros de teste**, sem e-mails enviados pelo agente.
 - Advisors mantiveram os mesmos avisos de RLS sem políticas e RPCs privilegiadas públicas documentados anteriormente; desempenho sem ocorrências. RLS e permissões limitadas das RPCs foram conferidos.
 - Publicar o frontend atualizado na Vercel e reiniciar o processo local de e-mails para carregar a consulta de organização e o modelo atualizado. Nenhum commit, push, deploy ou disparo de e-mails foi feito pelo agente nesta etapa.
+
+
+## 20. Documento retirado do ar, nome da praça e Parceria
+
+O usuário repassou a correção de Carol Diniz: **`NotaTecnicaAngicosRN.pdf` não é o documento orientador**, contém anotações internas e ementas não finais e deve sair do ar. Essa orientação substitui a autorização histórica da seção 2. Não pedir novamente qual documento usar nem republicar a nota técnica automaticamente.
+
+- `site/content/participation.json` agora usa `document: null`. A página `/documento-orientador` e o cartão na página inicial mostram **Em breve**; os links para ler/baixar o PDF foram retirados.
+- A cópia `site/public/documents/NotaTecnicaAngicosRN.pdf` foi removida. O build foi refeito e não contém PDFs. O arquivo original em `identidadeVisual/angicos/NotaTecnicaAngicosRN.pdf` foi preservado como referência interna, sem alteração.
+- O nome da praça foi confirmado como **Praça Pública José da Penha** e substitui “Praça do Centro da cidade” na programação, na página inicial, nas informações e no FAQ. Não inventar endereço ou outras orientações de acesso.
+- O texto “Demais instituições” no rodapé foi alterado para **Parceria**, incluindo a descrição acessível da lista. Marcas, dimensões e hierarquia visual foram preservadas.
+- TypeScript, build e os seis testes de conteúdo/rotas passaram. A atualização precisa do novo deploy na Vercel para retirar o PDF do domínio publicado. Não houve deploy pelo agente nesta etapa.

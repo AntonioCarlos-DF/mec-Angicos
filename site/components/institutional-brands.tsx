@@ -24,7 +24,7 @@ export default function InstitutionalBrands() {
       <div className="federal-brand"><Brand id="mec" /></div>
       <div className="federal-brand"><Brand id="governo" /></div>
     </div>
-    <div className="footer-partners"><p className="partner-label">Demais instituições</p><div className="partner-brands" role="list" aria-label="Demais instituições do Seminário">
+    <div className="footer-partners"><p className="partner-label">Parceria</p><div className="partner-brands" role="list" aria-label="Instituições parceiras do Seminário">
       {(['memorial', 'rn', 'angicos', 'ufersa'] as const).map(id => <div className="partner-brand" key={id} role="listitem"><Brand id={id} /></div>)}
     </div></div>
   </div>;

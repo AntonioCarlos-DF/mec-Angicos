@@ -37,7 +37,7 @@ O build gera `dist/` com a página inicial e as páginas `/sobre`, `/programacao
 - `app/globals.css`: estilos, responsividade e impressão.
 - `public/images/angicos/`: elementos SVG e réguas de marcas fornecidos para este evento.
 
-Os originais enviados estão em `../references/angicos/` e `../identidadeVisual/angicos/`. O Markdown original e o arquivo ZIP ficam apenas nas referências. A nota técnica em PDF foi disponibilizada como documento orientador após a confirmação do usuário, preservando integralmente o arquivo fornecido.
+Os originais enviados estão em `../references/angicos/` e `../identidadeVisual/angicos/`. O Markdown original e o arquivo ZIP ficam apenas nas referências. A nota técnica em PDF foi retirada da área pública após o usuário esclarecer que é um material de trabalho, e não o documento orientador final. O original foi preservado apenas nas referências do projeto.
 
 A aplicação visual segue os arquivos fornecidos:
 
@@ -100,7 +100,7 @@ RLS e revogações de acesso direto foram conferidos. Os advisors sinalizam a au
 
 ## Documento orientador
 
-Conforme a confirmação do usuário, `NotaTecnicaAngicosRN.pdf` está disponível integralmente em `public/documents/NotaTecnicaAngicosRN.pdf`. A página `/documento-orientador` oferece leitura e download. `content/participation.json` define o título e o caminho do documento; os testes impedem a publicação acidental de PDFs fora dessa configuração. O arquivo original permanece em `../identidadeVisual/angicos/`.
+A página `/documento-orientador` mostra **Em breve**, sem links de leitura ou download. O usuário esclareceu que `NotaTecnicaAngicosRN.pdf` não é o documento orientador e contém conteúdo de trabalho ainda não final. Por isso, a cópia foi removida de `public/documents/` e `content/participation.json` usa `document: null`. O arquivo original permanece em `../identidadeVisual/angicos/`, fora da área publicada. Não republicar esse PDF como documento orientador. Os testes impedem a publicação acidental de PDFs fora da configuração aprovada.
 
 
 ## Atualização de 09/12/2026: GTs e e-mails no PC
@@ -179,3 +179,8 @@ TypeScript, 18 testes, build e conferência no navegador passaram. A verificaç�
 `public/404.html` é uma página independente, em Rawline, vermelho e branco, com a marca e a ilustração originais de Angicos. Funciona sem JavaScript e oferece links absolutos para o início e a programação, inclusive quando o endereço inválido tem vários níveis.
 
 O Vite copia o arquivo para `dist/404.html`. A Vercel reconhece esse arquivo e o entrega em URLs inexistentes com status HTTP 404, conforme sua [documentação de páginas 404](https://vercel.com/docs/routing/custom-404-pages). Não foi adicionado redirecionamento geral para a página inicial. O middleware local de desenvolvimento e preview também responde com essa 404 para páginas desconhecidas, preservando as rotas existentes e os arquivos estáticos. Foram conferidos GET, HEAD, status, links e exibição em computador e celular. A mudança na hospedagem depende do próximo deploy.
+
+
+## Local e parcerias confirmados
+
+O nome correto da praça é **Praça Pública José da Penha**, conforme a correção enviada pela organização. Foi atualizado na agenda, na página inicial, nas informações e nas perguntas frequentes. O título da faixa das instituições parceiras no rodapé é **Parceria**, mantendo as marcas e a hierarquia já aprovadas.
