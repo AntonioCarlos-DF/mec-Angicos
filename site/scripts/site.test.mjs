@@ -44,7 +44,7 @@ test('a programação preserva os três dias, as sessões de GT e os locais do f
   assert.equal(activities.length, 23);
   assert.equal(new Set(activities.map(a => a.id)).size, activities.length);
   assert.equal(activities.filter(a => /Sessão [123] de discussão/.test(a.title)).length, 3);
-  assert.ok(activities.find(a => a.title.includes('Carta de Angicos')));
+  assert.equal(activities.find(a => a.id === 'dia-19-7').title, 'Cerimônia de encerramento');
   assert.ok(activities.every(a => a.location && !a.locationPending));
   assert.equal(activities.find(a => a.id === 'dia-17-5').location, 'Foyer do Auditório Central');
   assert.equal(activities.find(a => a.id === 'dia-18-8').time, '20h');
