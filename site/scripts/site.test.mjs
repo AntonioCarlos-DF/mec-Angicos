@@ -37,7 +37,7 @@ test('páginas e integrações do evento anterior não fazem parte da nova aplic
   }
 });
 
-test('a programação preserva os três dias, as sessões de GT e os locais pendentes', async () => {
+test('a programação preserva os três dias, as sessões de GT e os locais do flyer', async () => {
   const program = JSON.parse(await readFile(new URL('content/program.json', root), 'utf8'));
   assert.deepEqual(program.map(day => day.id), ['2026-12-17', '2026-12-18', '2026-12-19']);
   const activities = program.flatMap(day => day.activities);
@@ -45,8 +45,10 @@ test('a programação preserva os três dias, as sessões de GT e os locais pend
   assert.equal(new Set(activities.map(a => a.id)).size, activities.length);
   assert.equal(activities.filter(a => /Sessão [123] de discussão/.test(a.title)).length, 3);
   assert.ok(activities.find(a => a.title.includes('Carta de Angicos')));
-  assert.ok(activities.find(a => a.locationPending && a.location === 'Foyer do Auditório'));
-  assert.ok(activities.some(a => a.location === ''));
+  assert.ok(activities.every(a => a.location && !a.locationPending));
+  assert.equal(activities.find(a => a.id === 'dia-17-5').location, 'Foyer do Auditório Central');
+  assert.equal(activities.find(a => a.id === 'dia-18-8').time, '20h');
+  assert.equal(activities.find(a => a.id === 'dia-19-3').time, '11h às 12h30');
   assert.ok(activities.every(a => a.participants.every(p => !/ - cargo$/.test(p))));
 });
 
