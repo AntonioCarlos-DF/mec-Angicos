@@ -21,6 +21,7 @@ export class RegistrationError extends Error {
 }
 
 const messages: Record<string, string> = {
+  CLOSED: 'Inscrições encerradas.',
   DUPLICATE: 'Este e-mail já possui uma inscrição. Confira se você já concluiu o envio.',
   REQUEST_REUSED: 'Atualize a página antes de enviar uma nova inscrição.',
   INVALID_NAME: 'Informe seu nome completo, com até 160 caracteres.',

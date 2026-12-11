@@ -427,3 +427,14 @@ O usuário repassou a correção de Carol Diniz: **`NotaTecnicaAngicosRN.pdf` n�
 - O nome da praça foi confirmado como **Praça Pública José da Penha** e substitui “Praça do Centro da cidade” na programação, na página inicial, nas informações e no FAQ. Não inventar endereço ou outras orientações de acesso.
 - O texto “Demais instituições” no rodapé foi alterado para **Parceria**, incluindo a descrição acessível da lista. Marcas, dimensões e hierarquia visual foram preservadas.
 - TypeScript, build e os seis testes de conteúdo/rotas passaram. A atualização precisa do novo deploy na Vercel para retirar o PDF do domínio publicado. Não houve deploy pelo agente nesta etapa.
+
+
+## 21. Limite interno de 200 cadastros — 11/12/2026
+
+O pedido de ampliar para 200 vagas confirmadas foi cancelado antes de qualquer alteração. A orientação final é manter **100 vagas confirmadas e fila de espera**, com **limite interno de 200 cadastros no total**, sem anunciar esse limite na página. Esta regra substitui a ausência de limite adicional mencionada na seção 13.
+
+- Migração local: `site/supabase/migrations/20261211213036_angicos_registration_total_limit.sql`, aplicada no projeto `juzidoloikzdpqsclvfx` com versão remota `20261211213151`. Não reaplicar manualmente.
+- `angicos_register` verifica o total sob o bloqueio exclusivo existente e recusa novas inscrições com `ANGICOS_CLOSED` ao atingir 200. A verificação ocorre depois da idempotência e da duplicidade. Não há promoção de inscritos na espera ou alteração de protocolos, posições, dados pessoais ou e-mails.
+- `angicos_registration_availability` mantém `capacity: 100` e não retorna o limite interno. `open` e `waitlistOpen` ficam falsos ao atingir 200 no total. O formulário mostra apenas “Inscrições encerradas.”. O tratamento local da corrida durante o preenchimento precisa do próximo deploy do frontend; o bloqueio no banco já está ativo.
+- TypeScript, 18 testes e build passaram. Teste remoto com rollback validou 199/200/201 cadastros, idempotência após encerramento e proteção contra leitura direta como `anon`. A consulta após o rollback confirmou **100 confirmados e 1 na espera**, sem dados fictícios e sem e-mails enviados.
+- Advisors de segurança mantiveram os mesmos avisos anteriores de RLS sem políticas e execução pública das RPCs privilegiadas; nenhum aviso adicional foi introduzido.

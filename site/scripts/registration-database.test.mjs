@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { PGlite } from '@electric-sql/pglite';
 
-test('SQL preserva inscrições existentes, protege dados e mantém 100 vagas com fila de espera ordenada', async () => {
+test('SQL preserva inscrições existentes, protege dados e limita o total a 200 com 100 vagas confirmadas', async () => {
   const db = new PGlite();
   const migration = await readFile(new URL('../supabase/migrations/202612080001_angicos_registrations.sql', import.meta.url), 'utf8');
   const availability = async () => (await db.query('select public.angicos_registration_availability() as result')).rows[0].result;
@@ -18,6 +18,7 @@ test('SQL preserva inscrições existentes, protege dados e mantém 100 vagas co
     const legacyReceipt = (await db.query('select public.angicos_register($1, $2, $3, $4, $5::uuid) as result', legacyInput)).rows[0].result;
     const files = (await readdir(new URL('../supabase/migrations/', import.meta.url))).filter(name => name.endsWith('.sql')).sort();
     for (const file of files.slice(1)) {
+      if (file.endsWith('_angicos_registration_total_limit.sql')) continue;
       await db.exec(await readFile(new URL('../supabase/migrations/' + file, import.meta.url), 'utf8'));
     }
     const preserved = (await db.query('select protocol, created_at as "createdAt", slot, gt_first, institution from public.angicos_registrations where request_key=$1', [legacyInput[4]])).rows[0];
@@ -87,5 +88,27 @@ test('SQL preserva inscrições existentes, protege dados e mantém 100 vagas co
     await assert.rejects(db.query('select public.angicos_register($1,$2,$3,$4,$5::uuid)', legacyInput), { code: '42883' });
     await assert.rejects(db.query("update public.angicos_registrations set institution = '' where request_key=$1", [first[7]]), { code: '23514' });
     assert.equal((await db.query("select has_table_privilege('authenticated', 'public.angicos_registrations', 'select') as allowed")).rows[0].allowed, false);
+
+    const beforeLimit = (await db.query('select * from public.angicos_registrations order by protocol')).rows;
+    const limitMigration = files.find(file => file.endsWith('_angicos_registration_total_limit.sql'));
+    assert.ok(limitMigration);
+    await db.exec(await readFile(new URL('../supabase/migrations/' + limitMigration, import.meta.url), 'utf8'));
+    assert.deepEqual((await db.query('select * from public.angicos_registrations order by protocol')).rows, beforeLimit);
+    await db.exec('set role anon;');
+    for (let index = 103; index <= 199; index++) await register(input(index));
+    assert.deepEqual(await availability(), { capacity: 100, remaining: 0, open: true, waitlistOpen: true });
+    const lastInput = input(200);
+    const last = await register(lastInput);
+    assert.equal(last.status, 'waitlisted');
+    assert.equal(last.waitlistPosition, 100);
+    assert.deepEqual(await availability(), { capacity: 100, remaining: 0, open: false, waitlistOpen: false });
+    await assert.rejects(register(input(201)), /ANGICOS_CLOSED/);
+    assert.deepEqual(await register(lastInput), last);
+    assert.deepEqual(await register(first), receipt);
+    assert.deepEqual(await register(waitingInput), waiting);
+    await assert.rejects(register([first[0], first[1], first[2], 1, 2, 3, true, randomUUID()]), /ANGICOS_DUPLICATE/);
+    await assert.rejects(db.query('select * from public.angicos_registrations'), { code: '42501' });
+    await db.exec('reset role;');
+    assert.deepEqual((await db.query('select count(*)::int as total, count(slot)::int as confirmed, count(waitlist_position)::int as waitlisted from public.angicos_registrations')).rows[0], { total: 200, confirmed: 100, waitlisted: 100 });
   } finally { await db.close(); }
 });

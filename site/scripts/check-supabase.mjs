@@ -10,5 +10,5 @@ if (error) {
   else console.error(`Supabase indisponível: ${error.code || 'NETWORK_OR_CONFIGURATION'}.`);
   process.exit(1);
 }
-if (data?.capacity !== 100 || !Number.isInteger(data.remaining) || data.remaining < 0 || data.remaining > 100 || data.open !== true || data.waitlistOpen !== true) { console.error('Resposta inesperada do banco ou migração da fila de espera pendente.'); process.exit(1); }
-console.log(`Supabase conectado. Capacidade: ${data.capacity}. Vagas restantes: ${data.remaining}. Fila de espera aberta após o preenchimento das vagas.`);
+if (data?.capacity !== 100 || !Number.isInteger(data.remaining) || data.remaining < 0 || data.remaining > 100 || typeof data.open !== 'boolean' || typeof data.waitlistOpen !== 'boolean' || data.open !== data.waitlistOpen) { console.error('Resposta inesperada do banco ou migração da fila de espera pendente.'); process.exit(1); }
+console.log(`Supabase conectado. Capacidade: ${data.capacity}. Vagas restantes: ${data.remaining}. ${data.open ? 'Inscrições abertas, com fila de espera após o preenchimento das vagas.' : 'Inscrições encerradas.'}`);

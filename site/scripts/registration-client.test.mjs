@@ -27,7 +27,7 @@ test('cliente usa RPCs do Supabase e envia os campos esperados sem expor a tabel
 
 test('duplicidade, indisponibilidade e respostas inválidas não produzem confirmações falsas', async () => {
   const input = { fullName: 'Pessoa Teste', email: 'pessoa@example.test', organization: 'Organização Teste', gtChoices: [1, 2, 3], consent: true, requestId: randomUUID() };
-  for (const code of ['DUPLICATE', 'REQUEST_REUSED', 'CONSENT_REQUIRED', 'INVALID_GT', 'INVALID_ORGANIZATION']) {
+  for (const code of ['DUPLICATE', 'REQUEST_REUSED', 'CONSENT_REQUIRED', 'INVALID_GT', 'INVALID_ORGANIZATION', 'CLOSED']) {
     const service = clientWithResponse({ code: 'P0001', message: `ANGICOS_${code}` }, 400);
     await assert.rejects(registerParticipant(input, AbortSignal.timeout(1000), service.client), { code });
   }
@@ -52,6 +52,9 @@ test('cliente mantém as inscrições abertas sem vagas e distingue a fila de es
   assert.deepEqual(await registerParticipant(input, AbortSignal.timeout(1000), clientWithResponse(receipt).client), receipt);
   const contradictory = clientWithResponse({ ...availability, waitlistOpen: false });
   await assert.rejects(loadRegistrationAvailability(AbortSignal.timeout(1000), contradictory.client), { code: 'UNAVAILABLE' });
+  const closed = { capacity: 100, remaining: 0, open: false, waitlistOpen: false };
+  assert.deepEqual(await loadRegistrationAvailability(AbortSignal.timeout(1000), clientWithResponse(closed).client), closed);
+  await assert.rejects(registerParticipant(input, AbortSignal.timeout(1000), clientWithResponse({ message: 'ANGICOS_CLOSED' }, 400).client), { code: 'CLOSED', message: 'Inscrições encerradas.' });
 });
 
 

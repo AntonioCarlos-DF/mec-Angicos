@@ -56,6 +56,7 @@ export default function RegistrationForm() {
       void loadAvailability();
     } catch (err) {
       if (err instanceof RegistrationError && err.code === 'REQUEST_REUSED') requestId.current = '';
+      if (err instanceof RegistrationError && err.code === 'CLOSED') void loadAvailability();
       setError(err instanceof RegistrationError ? err.message : 'Não foi possível confirmar sua inscrição. Confira a conexão e tente novamente.');
     }
     finally { setPending(false); }
