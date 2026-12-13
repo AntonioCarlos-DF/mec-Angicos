@@ -13,9 +13,10 @@ export function createSupabaseStore({ url, key, client } = {}) {
     global: { fetch: (input, init) => fetch(input, { ...init, signal: AbortSignal.timeout(15000) }) },
   });
   return {
-    async pendingEmails(email) {
+    async pendingEmails(email, excludedProtocols = []) {
       let query = db.from('angicos_registrations').select('protocol,full_name,email,institution,slot,waitlist_position,gt_first,gt_second,gt_third').neq('email_status', 'sent');
       if (email) query = query.eq('email', email);
+      if (excludedProtocols.length) query = query.not('protocol', 'in', '(' + excludedProtocols.join(',') + ')');
       const { data, error } = await query.order('created_at').order('protocol').limit(email ? 1 : 100);
       if (error) throw new Error('Não foi possível consultar os e-mails pendentes no Supabase.');
       return data;

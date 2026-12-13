@@ -1,4 +1,8 @@
 export const sitePages = ['inicio', 'sobre', 'programacao', 'grupos-de-trabalho', 'comite-cientifico', 'documento-orientador', 'inscricoes', 'informacoes'] as const;
+export const siteOrigin = 'https://seminarioeducacaopopular.mec.gov.br';
+export function pageCanonicalUrl(page: typeof sitePages[number]) {
+  return siteOrigin + (page === 'inicio' ? '/' : `/${page}`);
+}
 export const pageTitles: Record<typeof sitePages[number], string> = {
   inicio: 'Início', sobre: 'O Seminário', programacao: 'Programação',
   'grupos-de-trabalho': 'Grupos de Trabalho', 'comite-cientifico': 'Comitê Científico', informacoes: 'Informações',

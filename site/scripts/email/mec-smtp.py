@@ -44,26 +44,42 @@ def message(data):
 
 
 def run(data):
-    with smtplib.SMTP(data['host'], int(data['port']),
-                      local_hostname=data['localHostname'], timeout=12) as smtp:
-        smtp.ehlo_or_helo_if_needed()
-        encrypted = False
-        mode = data.get('tls', 'auto')
-        if mode == 'required' or (mode == 'auto' and smtp.has_extn('starttls')):
-            context = ssl.create_default_context()
-            if data.get('caFile'):
-                context.load_verify_locations(cafile=data['caFile'])
-            smtp.starttls(context=context)
-            smtp.ehlo()
-            encrypted = True
-        if data['mode'] == 'check':
-            code, _ = smtp.noop()
-            if code != 250:
-                raise smtplib.SMTPResponseException(code, b'NOOP refused')
-        else:
-            msg = message(data)
-            smtp.send_message(msg, from_addr=parseaddr(data['from'])[1], to_addrs=[data['to']])
-        return {'ok': True, 'starttls': encrypted, 'mode': data['mode']}
+    delivery = 'not_accepted'
+    try:
+        with smtplib.SMTP(data['host'], int(data['port']),
+                          local_hostname=data['localHostname'], timeout=12) as smtp:
+            smtp.ehlo_or_helo_if_needed()
+            encrypted = False
+            mode = data.get('tls', 'auto')
+            if mode == 'required' or (mode == 'auto' and smtp.has_extn('starttls')):
+                context = ssl.create_default_context()
+                if data.get('caFile'):
+                    context.load_verify_locations(cafile=data['caFile'])
+                smtp.starttls(context=context)
+                smtp.ehlo()
+                encrypted = True
+            if data['mode'] == 'check':
+                code, _ = smtp.noop()
+                if code != 250:
+                    raise smtplib.SMTPResponseException(code, b'NOOP refused')
+            else:
+                msg = message(data)
+                delivery = 'unknown'
+                try:
+                    smtp.send_message(msg, from_addr=parseaddr(data['from'])[1], to_addrs=[data['to']])
+                except (smtplib.SMTPRecipientsRefused, smtplib.SMTPSenderRefused,
+                        smtplib.SMTPDataError, smtplib.SMTPHeloError):
+                    delivery = 'not_accepted'
+                    raise
+                delivery = 'accepted'
+            result = {'ok': True, 'starttls': encrypted, 'mode': data['mode']}
+    except (OSError, smtplib.SMTPException, ValueError, KeyError) as exc:
+        # Falha no QUIT não desfaz uma aceitação já confirmada pelo SMTP.
+        if delivery == 'accepted':
+            return result
+        exc.delivery = delivery
+        raise
+    return result
 
 
 if __name__ == '__main__':
@@ -71,16 +87,19 @@ if __name__ == '__main__':
         print(json.dumps(run(json.load(sys.stdin))))
     except ssl.SSLCertVerificationError as exc:
         print(json.dumps({'ok': False, 'kind': 'tls_certificate',
-                          'code': exc.verify_code, 'message': exc.verify_message}))
+                          'code': exc.verify_code, 'message': exc.verify_message,
+                          'delivery': getattr(exc, 'delivery', 'unknown')}))
         sys.exit(1)
     except smtplib.SMTPRecipientsRefused as exc:
-        print(json.dumps(recipient_error(exc)))
+        print(json.dumps(dict(recipient_error(exc), delivery=getattr(exc, 'delivery', 'unknown'))))
         sys.exit(1)
     except smtplib.SMTPResponseException as exc:
         print(json.dumps({'ok': False, 'kind': 'smtp_refused', 'code': exc.smtp_code,
-                          'message': diagnostic(exc.smtp_error)}))
+                          'message': diagnostic(exc.smtp_error),
+                          'delivery': getattr(exc, 'delivery', 'unknown')}))
         sys.exit(1)
     except (OSError, smtplib.SMTPException, ValueError, KeyError) as exc:
         # Não expõe destinatários, conteúdo da mensagem ou respostas privadas do relay.
-        print(json.dumps({'ok': False, 'kind': type(exc).__name__}))
+        print(json.dumps({'ok': False, 'kind': type(exc).__name__,
+                          'delivery': getattr(exc, 'delivery', 'unknown')}))
         sys.exit(1)

@@ -15,6 +15,7 @@
     "registrations:mec:check": "node --env-file-if-exists=.env.local --env-file-if-exists=.env.email.local scripts/send-mec-confirmations.mjs --check",
     "registrations:mec:once": "node --env-file-if-exists=.env.local --env-file-if-exists=.env.email.local scripts/send-mec-confirmations.mjs --once",
     "registrations:mec:watch": "node --env-file-if-exists=.env.local --env-file-if-exists=.env.email.local scripts/send-mec-confirmations.mjs --watch",
+    "registrations:mec:journal": "node --env-file-if-exists=.env.local --env-file-if-exists=.env.email.local scripts/email-journal.mjs",
     "email:preview": "node --env-file-if-exists=.env.email.local scripts/create-email-preview.mjs"
   },
   "dependencies": {

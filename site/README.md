@@ -7,6 +7,7 @@ Site do I Seminário Nacional de Educação Popular em Políticas Educacionais, 
 Use Node.js 24 ou posterior, dentro de `site`:
 
 ```sh
+nvm use
 npm install
 npm run dev
 ```
@@ -21,6 +22,8 @@ npm run preview
 ```
 
 O build gera `dist/` com a página inicial e as páginas `/sobre`, `/programacao`, `/grupos-de-trabalho`, `/comite-cientifico`, `/documento-orientador`, `/inscricoes` e `/informacoes`.
+
+O endereço principal é `https://seminarioeducacaopopular.mec.gov.br/`. As URLs canônicas das páginas e os links dos próximos e-mails usam esse domínio. O domínio deve estar associado à hospedagem do site e liberar acesso às páginas e aos arquivos estáticos; configurar o endereço no código não altera DNS, regras de acesso ou o projeto da Vercel.
 
 `npm run dev` serve o desenvolvimento; `npm run preview` confere o build estático. O formulário usa o SDK do Supabase diretamente no navegador. A hospedagem na Vercel não exige servidor Node permanente nem funções locais de API.
 
@@ -96,7 +99,7 @@ O projeto `juzidoloikzdpqsclvfx` registrou as migrações `angicos_registrations
 
 O projeto ainda se chama `mec-hiphop` no painel e contém tabelas `h2e_*` preexistentes, preservadas. Angicos utiliza exclusivamente sua própria tabela e suas duas RPCs nesse mesmo projeto Supabase; os dados dos eventos não foram copiados nem combinados.
 
-RLS e revogações de acesso direto foram conferidos. Os advisors sinalizam a ausência intencional de políticas na tabela e a execução pública das duas RPCs privilegiadas, conforme o modelo aprovado. Há também um aviso preexistente sobre `rls_auto_enable`, preservada nesta etapa. Os detalhes e links dos advisors estão nas seções 12 e 13 de [CONTEXTO_E_RETOMADA_ANGICOS.md](../CONTEXTO_E_RETOMADA_ANGICOS.md). O endereço informado pelo usuário é https://seminario-angicos.vercel.app/. As alterações locais ainda precisam de novo deploy para usar o formulário atualizado.
+RLS e revogações de acesso direto foram conferidos. Os advisors sinalizam a ausência intencional de políticas na tabela e a execução pública das duas RPCs privilegiadas, conforme o modelo aprovado. Há também um aviso preexistente sobre `rls_auto_enable`, preservada nesta etapa. Os detalhes e links dos advisors estão nas seções 12 e 13 de [CONTEXTO_E_RETOMADA_ANGICOS.md](../CONTEXTO_E_RETOMADA_ANGICOS.md). O endereço principal confirmado pelo usuário é https://seminarioeducacaopopular.mec.gov.br/. As alterações locais ainda precisam de novo deploy para usar o formulário atualizado.
 
 ## Documento orientador
 
@@ -120,7 +123,7 @@ O arquivo **`.env.email.local`** foi preparado neste PC e fica ignorado pelo Git
 - `SUPABASE_SECRET_KEY`: chave secret ou `service_role` do projeto `juzidoloikzdpqsclvfx`, usada exclusivamente pelo processo local. Não colocar essa chave em `VITE_*`, no Git ou na Vercel. A chave publicável do navegador não permite consultar os destinatários.
 - `REGISTRATION_EMAIL_FROM`: nome e endereço remetente aprovados para Angicos, no formato `Nome <endereco@dominio>`. O usuário confirmou `eventossecadi@mec.gov.br`; o remetente já está configurado como `Seminário Angicos <eventossecadi@mec.gov.br>`.
 - `REGISTRATION_EMAIL_REPLY_TO`: configurado como `eventossecadi@mec.gov.br` para respostas.
-- `PUBLIC_ORIGIN`: já configurado como `https://seminario-angicos.vercel.app`.
+- `PUBLIC_ORIGIN`: configurado como `https://seminarioeducacaopopular.mec.gov.br`.
 
 A configuração do relay usa `relaysistemas.mec.gov.br:25`, sem autenticação por usuário/senha, dependendo da rede e do IP liberado. O perfil local segue o H2E: `MEC_RELAY_TLS=off` (sem STARTTLS). A primeira checagem em `auto` encontrou certificado autoassinado; para usar TLS validado, configure `MEC_RELAY_TLS=required` e `MEC_RELAY_CA_FILE` com a CA fornecida pelo MEC. A checagem de conexão/NOOP com o perfil local passou em 09/12/2026; isso não confirma autorização para retransmitir mensagens, que depende também do remetente e do IP.
 
@@ -143,7 +146,27 @@ A tabela guarda `email_status` (`pending` ou `sent`), `email_provider_id`, `emai
 
 O diretório privado `.data/`, ignorado pelo Git, contém `angicos-relay.lock` e `angicos-relay-journal.jsonl`. Preserve esse diretório ao reiniciar ou mudar o processo de máquina. O lock impede dois processos no mesmo diretório. Execute apenas uma instância, em um PC por vez; o lock não coordena computadores com diretórios separados.
 
-O diário grava e sincroniza uma marca `sending` antes da chamada SMTP e `accepted` após a aceitação. Se o banco falhar depois da aceitação, o processo seguinte sincroniza o estado sem reenviar. Um timeout ou queda entre essas etapas deixa resultado desconhecido: o processo para e não reenvia automaticamente. Confira o relay antes de alterar uma entrada `sending`; se a mensagem foi aceita, registre `accepted` com a data, e, somente se não foi aceita, retire a entrada correspondente para permitir nova tentativa. Não apague o diário inteiro para resolver uma falha. Lock remanescente só deve ser removido depois de verificar que o PID/host registrados não estão executando o processo.
+O diário grava e sincroniza uma marca `sending` antes da chamada SMTP e `accepted` após a aceitação. Se o banco falhar depois da aceitação, o processo seguinte sincroniza o estado sem reenviar. Falhas comprovadamente anteriores ao envio e recusas explícitas do SMTP gravam `not_accepted`, permitindo nova tentativa na próxima execução. Um timeout ou queda durante o envio deixa resultado desconhecido: o processo para e não reenvia automaticamente. Uma falha no encerramento da conexão após a aceitação não desfaz o aceite.
+
+Ao reiniciar em `--watch`, tentativas já marcadas como `sending` ficam retidas para conferência e são excluídas da consulta antes do limite de 100, permitindo processar os demais e-mails. O terminal avisa uma vez por protocolo e mostra a quantidade retida no resumo. `--once` continua sinalizando erro ao encontrar um resultado desconhecido. Antes do primeiro novo envio de cada lote, o processo testa conexão/NOOP; se essa checagem falhar, não cria novas marcas `sending`. Em `--watch`, a checagem é repetida após 30 segundos. Isso não resolve nem libera os registros anteriormente retidos.
+
+Para diagnosticar um bloqueio sem enviar mensagens, execute:
+
+```bash
+npm run registrations:mec:journal -- --status
+```
+
+O comando mostra os protocolos com resultado desconhecido e o `Message-ID` para consultar nos logs do relay. Novas tentativas registram esse identificador antes de enviar, preservando-o caso o domínio ou o modelo mude depois. Para tentativas antigas sem esse campo, o comando mostra uma estimativa com a configuração atual; use o domínio e a versão da época para conferir o identificador. A tentativa bloqueada anterior à troca de domínio mantém o `Message-ID` em `seminario-angicos.vercel.app`. Após confirmar o resultado no relay, registre uma das duas resoluções, substituindo o protocolo e a data pelos valores reais:
+
+```bash
+# Somente se o relay confirmou que NÃO aceitou: permite nova tentativa.
+npm run registrations:mec:journal -- --resolve=ANG-PROTOCOLO --not-accepted
+
+# Somente se o relay confirmou aceitação: sincroniza o banco sem reenviar.
+npm run registrations:mec:journal -- --resolve=ANG-PROTOCOLO --accepted-at=2026-12-12T15:00:00Z
+```
+
+Depois, reinicie `npm run registrations:mec:watch`. A resolução mantém o histórico do diário e não envia mensagens. Não apague o diário inteiro para resolver uma falha. Lock remanescente só deve ser removido depois de verificar que o PID/host registrados não estão executando o processo.
 
 O remetente e o endereço de respostas estão configurados como `eventossecadi@mec.gov.br`. O envio real ainda depende de preencher a chave administrativa local e confirmar a autorização do relay para esse remetente. Nenhum processo de envio ficou rodando nesta implementação.
 
@@ -191,3 +214,10 @@ O nome correto da praça é **Praça Pública José da Penha**, conforme a corre
 A pedido do usuário, as inscrições encerram ao atingir 200 cadastros no total, mantendo as 100 vagas confirmadas. O limite é aplicado exclusivamente no banco e não é anunciado ao público: a página continua informando 100 vagas e fila de espera. A migração `20261211213036_angicos_registration_total_limit.sql` foi aplicada no Supabase com versão remota `20261211213151`. O formulário já reconhece a disponibilidade encerrada; a alteração local também trata o caso em que o limite é atingido durante o preenchimento, com a mensagem “Inscrições encerradas.” e nova consulta da disponibilidade. Essa melhoria de tratamento precisa de publicação do frontend.
 
 TypeScript, 18 testes e build passaram. O teste remoto verificou a abertura com 199, a última entrada na espera com 200, a rejeição do cadastro seguinte como `anon`, a idempotência após o encerramento e a proteção de leitura. Tudo foi revertido com rollback; permaneceram 100 confirmados e 1 na espera, sem registros de teste ou envio de e-mails.
+
+
+## Programação revisada pelo flyer v5 — 13/12/2026
+
+Os locais foram conferidos visualmente na página 2 de `FlyerAngicosFinalv5Impressao.pdf`, fornecido pelo usuário na pasta Downloads do Windows. O credenciamento de 17/12, das 8h às 10h, passa para o Auditório do Memorial Paulo Freire; a página Informações e o FAQ também foram corrigidos. Todos os almoços e jantares passam para Centro de Convivência e Restaurante Universitário. Os coffee breaks da tarde ficam no Centro de Convivência; os da manhã e as sessões de GTs ficam nos Locais dos GTs da UFERSA, que incluem salas e auditórios.
+
+Foi incluída a exibição do documentário **A Secadi Voltou!**, em 18/12, das 17h às 18h, no Centro de Convivência. Esse horário coincide com o coffee break no próprio flyer. A programação passa a conter 24 atividades; os identificadores anteriores foram preservados. TypeScript, 23 testes e build passaram. A versão publicada consultada ainda apresentava os locais antigos e não continha o documentário; é necessário publicar o frontend atualizado.

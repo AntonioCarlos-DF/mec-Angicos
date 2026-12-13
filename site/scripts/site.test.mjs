@@ -41,12 +41,23 @@ test('a programação preserva os três dias, as sessões de GT e os locais do f
   const program = JSON.parse(await readFile(new URL('content/program.json', root), 'utf8'));
   assert.deepEqual(program.map(day => day.id), ['2026-12-17', '2026-12-18', '2026-12-19']);
   const activities = program.flatMap(day => day.activities);
-  assert.equal(activities.length, 23);
+  assert.equal(activities.length, 24);
   assert.equal(new Set(activities.map(a => a.id)).size, activities.length);
   assert.equal(activities.filter(a => /Sessão [123] de discussão/.test(a.title)).length, 3);
   assert.equal(activities.find(a => a.id === 'dia-19-7').title, 'Cerimônia de encerramento');
   assert.ok(activities.every(a => a.location && !a.locationPending));
-  assert.equal(activities.find(a => a.id === 'dia-17-5').location, 'Foyer do Auditório Central');
+  assert.equal(activities.find(a => a.id === 'dia-17-1').location, 'Auditório do Memorial Paulo Freire');
+  assert.ok(activities.filter(a => ['Almoço', 'Jantar'].includes(a.title)).every(a => a.location === 'Centro de Convivência e Restaurante Universitário'));
+  for (const id of ['dia-17-5', 'dia-18-6', 'dia-19-6']) {
+    assert.equal(activities.find(a => a.id === id).location, 'Centro de Convivência');
+  }
+  for (const id of ['dia-18-2', 'dia-18-3', 'dia-18-5', 'dia-19-2', 'dia-19-3']) {
+    assert.equal(activities.find(a => a.id === id).location, 'Locais dos GTs da UFERSA');
+  }
+  const documentary = activities.find(a => a.id === 'dia-18-9');
+  assert.equal(documentary.title, 'Exibição do documentário A Secadi Voltou!');
+  assert.equal(documentary.time, '17h às 18h');
+  assert.equal(documentary.location, 'Centro de Convivência');
   assert.equal(activities.find(a => a.id === 'dia-18-8').time, '20h');
   assert.equal(activities.find(a => a.id === 'dia-19-3').time, '11h às 12h30');
   assert.ok(activities.every(a => a.participants.every(p => !/ - cargo$/.test(p))));

@@ -8,7 +8,7 @@
         "id": "dia-17-1",
         "time": "8h às 10h",
         "title": "Chegada e credenciamento dos participantes",
-        "location": "Centro de Convivência",
+        "location": "Auditório do Memorial Paulo Freire",
         "locationPending": false,
         "participants": []
       },
@@ -29,7 +29,7 @@
         "id": "dia-17-3",
         "time": "12h às 14h",
         "title": "Almoço",
-        "location": "Restaurante Tenda e Restaurante Universitário",
+        "location": "Centro de Convivência e Restaurante Universitário",
         "locationPending": false,
         "participants": []
       },
@@ -47,7 +47,7 @@
         "id": "dia-17-5",
         "time": "16h30 às 17h",
         "title": "Coffee break",
-        "location": "Foyer do Auditório Central",
+        "location": "Centro de Convivência",
         "locationPending": false,
         "participants": []
       },
@@ -70,7 +70,7 @@
         "id": "dia-17-7",
         "time": "20h",
         "title": "Jantar",
-        "location": "Restaurante Tenda e Restaurante Universitário",
+        "location": "Centro de Convivência e Restaurante Universitário",
         "locationPending": false,
         "participants": []
       }
@@ -93,7 +93,7 @@
         "id": "dia-18-2",
         "time": "10h30 às 11h",
         "title": "Coffee break",
-        "location": "Salas dos GTs da UFERSA",
+        "location": "Locais dos GTs da UFERSA",
         "locationPending": false,
         "participants": []
       },
@@ -101,7 +101,7 @@
         "id": "dia-18-3",
         "time": "11h às 12h30",
         "title": "Sessão 1 de discussão temática em Grupos de Trabalho (GTs) simultâneos",
-        "location": "Salas dos GTs da UFERSA",
+        "location": "Locais dos GTs da UFERSA",
         "locationPending": false,
         "participants": []
       },
@@ -109,7 +109,7 @@
         "id": "dia-18-4",
         "time": "12h30 às 14h",
         "title": "Almoço",
-        "location": "Restaurante Tenda e Restaurante Universitário",
+        "location": "Centro de Convivência e Restaurante Universitário",
         "locationPending": false,
         "participants": []
       },
@@ -117,7 +117,7 @@
         "id": "dia-18-5",
         "time": "14h às 17h",
         "title": "Sessão 2 de discussão temática em Grupos de Trabalho (GTs) simultâneos",
-        "location": "Salas dos GTs da UFERSA",
+        "location": "Locais dos GTs da UFERSA",
         "locationPending": false,
         "participants": []
       },
@@ -125,7 +125,15 @@
         "id": "dia-18-6",
         "time": "17h às 18h",
         "title": "Coffee break",
-        "location": "Ginásio Poliesportivo da UFERSA",
+        "location": "Centro de Convivência",
+        "locationPending": false,
+        "participants": []
+      },
+      {
+        "id": "dia-18-9",
+        "time": "17h às 18h",
+        "title": "Exibição do documentário A Secadi Voltou!",
+        "location": "Centro de Convivência",
         "locationPending": false,
         "participants": []
       },
@@ -148,7 +156,7 @@
         "id": "dia-18-8",
         "time": "20h",
         "title": "Jantar",
-        "location": "Restaurante Tenda e Restaurante Universitário",
+        "location": "Centro de Convivência e Restaurante Universitário",
         "locationPending": false,
         "participants": []
       }
@@ -176,7 +184,7 @@
         "id": "dia-19-2",
         "time": "10h às 10h30",
         "title": "Coffee break",
-        "location": "Salas dos GTs da UFERSA",
+        "location": "Locais dos GTs da UFERSA",
         "locationPending": false,
         "participants": []
       },
@@ -184,7 +192,7 @@
         "id": "dia-19-3",
         "time": "11h às 12h30",
         "title": "Sessão 3 de discussão temática em Grupos de Trabalho (GTs) simultâneos – síntese das discussões e entrega dos relatórios",
-        "location": "Salas dos GTs da UFERSA",
+        "location": "Locais dos GTs da UFERSA",
         "locationPending": false,
         "participants": []
       },
@@ -192,7 +200,7 @@
         "id": "dia-19-4",
         "time": "12h30 às 14h",
         "title": "Almoço",
-        "location": "Restaurante Tenda e Restaurante Universitário",
+        "location": "Centro de Convivência e Restaurante Universitário",
         "locationPending": false,
         "participants": []
       },
@@ -213,7 +221,7 @@
         "id": "dia-19-6",
         "time": "16h às 16h30",
         "title": "Coffee break",
-        "location": "Ginásio Poliesportivo da UFERSA",
+        "location": "Centro de Convivência",
         "locationPending": false,
         "participants": []
       },
@@ -229,7 +237,7 @@
         "id": "dia-19-8",
         "time": "19h30",
         "title": "Jantar",
-        "location": "Restaurante Tenda e Restaurante Universitário",
+        "location": "Centro de Convivência e Restaurante Universitário",
         "locationPending": false,
         "participants": []
       }

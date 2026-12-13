@@ -2,6 +2,8 @@
 
 Registro preparado em **08/12/2026**, com base nas decisões desta conversa e nos arquivos do projeto. Antes de atuar, confira o estado atual dos arquivos e do Supabase: este documento registra a situação na data acima, não substitui a verificação do ambiente.
 
+**Estado atual em 12/12/2026 (America/Sao_Paulo):** o usuário confirmou `https://seminarioeducacaopopular.mec.gov.br/` como domínio principal do site e dos links enviados por e-mail. Configuração local e build atualizados; publicação e acesso público ainda precisam ser verificados. O relay apresenta timeout TCP na porta 25 e há uma tentativa anterior com resultado desconhecido, preservada no diário. Ver seção 22 antes de retomar os envios ou alterar o domínio novamente.
+
 **Atualização em 09/12/2026 (America/Sao_Paulo):** as cinco migrações foram aplicadas e verificadas no Supabase. A regra atual é **100 vagas confirmadas e fila de espera**, com nome, e-mail, organização e três preferências de GT obrigatórias. O envio local de e-mails foi implementado a pedido do usuário, com remetente `eventossecadi@mec.gov.br` confirmado pelo usuário; ainda depende da chave administrativa local. A seção 20 registra a atualização mais recente, incluindo a retirada do PDF da área pública; as anteriores preservam o histórico. A URL informada pelo usuário é `https://seminario-angicos.vercel.app/`; o frontend atualizado ainda precisa ser publicado.
 
 ## 1. Objetivo e diretórios
@@ -438,3 +440,28 @@ O pedido de ampliar para 200 vagas confirmadas foi cancelado antes de qualquer a
 - `angicos_registration_availability` mantém `capacity: 100` e não retorna o limite interno. `open` e `waitlistOpen` ficam falsos ao atingir 200 no total. O formulário mostra apenas “Inscrições encerradas.”. O tratamento local da corrida durante o preenchimento precisa do próximo deploy do frontend; o bloqueio no banco já está ativo.
 - TypeScript, 18 testes e build passaram. Teste remoto com rollback validou 199/200/201 cadastros, idempotência após encerramento e proteção contra leitura direta como `anon`. A consulta após o rollback confirmou **100 confirmados e 1 na espera**, sem dados fictícios e sem e-mails enviados.
 - Advisors de segurança mantiveram os mesmos avisos anteriores de RLS sem políticas e execução pública das RPCs privilegiadas; nenhum aviso adicional foi introduzido.
+
+
+## 22. Domínio principal do MEC e diagnóstico do relay — 12/12/2026
+
+O usuário confirmou usar **`https://seminarioeducacaopopular.mec.gov.br/` como endereço principal**, incluindo os links dos e-mails. `site/content/pages.ts`, o HTML gerado e a navegação React definem URLs canônicas por página nesse domínio. `PUBLIC_ORIGIN` foi atualizado somente na configuração local de e-mail e no exemplo compartilhável. O remetente continua sendo `eventossecadi@mec.gov.br`. `site/.nvmrc` fixa a linha Node 24; executar `nvm use` dentro de `site`.
+
+- O usuário apresentou um erro de Node 20 ao importar `.ts`, seguido de `TimeoutError` no transporte Python sob Node 24 e bloqueio por `sending`. O diagnóstico atual resolve o DNS de `relaysistemas.mec.gov.br` como `200.130.2.107`, mas a conexão TCP na porta 25 expira, antes do protocolo SMTP. Verificar rede/VPN/firewall/autorização de origem com a equipe responsável; trocar o domínio público não resolve esse acesso.
+- O novo domínio resolve no DNS e aceita conexão HTTPS, com certificado validado. Um teste HTTP HEAD a partir deste ambiente retornou **403 Forbidden**; não declarar o site publicamente acessível nem a causa do bloqueio sem nova verificação.
+- O transporte passou a distinguir falhas comprovadamente anteriores ao envio e recusas explícitas (`not_accepted`) de resultados desconhecidos (`sending`). Somente os primeiros permitem nova tentativa sem resolução manual. Uma falha de encerramento após o SMTP confirmar aceitação preserva o aceite. As mensagens de erro do CLI agora dispensam stack trace.
+- `npm run registrations:mec:journal -- --status` consulta as tentativas bloqueadas sem enviar. A resolução documentada no README exige confirmar nos logs do relay se houve aceitação; não marcar como aceito ou liberar nova tentativa com base apenas no timeout antigo.
+- O diário registra o `Message-ID` antes de novas tentativas. A única tentativa antiga bloqueada teve seu `Message-ID` original em `seminario-angicos.vercel.app`, informado pelo próprio usuário, acrescentado ao diário antes da troca de `PUBLIC_ORIGIN`, mantendo `state: sending`. Seu identificador continua correto no diagnóstico, mesmo com o domínio novo. O histórico não foi apagado e o registro não foi liberado para reenvio.
+- TypeScript, build e **21 testes** passaram, incluindo recusa versus timeout, recuperação sem envio duplicado e preservação do identificador ao mudar o domínio. Nenhum e-mail foi enviado, nenhuma inscrição foi alterada e nenhum commit, push ou deploy foi realizado pelo agente nesta etapa.
+- Ajuste posterior do `--watch`: ao reiniciar, mantém resultados desconhecidos retidos, avisa uma vez por protocolo e consulta os demais pendentes excluindo os retidos antes do limite de 100. `--once` mantém o erro diante de um registro desconhecido. A checagem de conexão/NOOP ocorre antes do primeiro novo envio do lote; se falhar, o watch aguarda 30 segundos sem criar novas marcas `sending`. Um timeout durante o envio em si continua encerrando a execução e retendo aquela tentativa. **23 testes passaram** após esse ajuste; o relay ainda apresentou timeout no teste sem envio. Nenhum processo de envio foi iniciado pelo agente.
+
+
+## 23. Programação do flyer final v5 — 13/12/2026
+
+O usuário repassou o pedido de Carol Diniz para conferir a programação e atualizar os locais de chegada/credenciamento, almoço, coffee break e jantar nos três dias. Fonte lida: `/mnt/c/Users/anton/Downloads/FlyerAngicosFinalv5Impressao.pdf` (página 2, conferência visual; o PDF contém imagens sem texto extraível).
+
+- Credenciamento: Auditório do Memorial Paulo Freire, 17/12, das 8h às 10h. Corrigido em `site/content/program.json`, na página Informações e no FAQ.
+- Almoços e jantares dos três dias: Centro de Convivência e Restaurante Universitário.
+- Coffee breaks da tarde: Centro de Convivência. Coffee breaks da manhã de 18 e 19/12 e as três sessões de GTs: Locais dos GTs da UFERSA, incluindo os auditórios e salas já descritos no FAQ.
+- Incluída a exibição do documentário **A Secadi Voltou!**, 18/12, das 17h às 18h, no Centro de Convivência, com identificador `dia-18-9`. O flyer apresenta o documentário no mesmo horário e local do coffee break. Os identificadores das demais atividades foram preservados. Total atual: 24 atividades.
+- A versão publicada consultada no endereço Vercel ainda apresentava os locais antigos e não continha o documentário. Alterações locais prontas para publicação, sem commit, push ou deploy nesta etapa. As mudanças anteriores de domínio e e-mail que já estavam na pasta foram preservadas.
+- TypeScript, os 23 testes e build passaram. Os testes de conteúdo foram atualizados para os locais e a atividade do novo flyer.

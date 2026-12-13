@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import EventSite from './event-site';
 import { mountSiteNavigation, pageFromUrl, type SiteRoute } from './site-navigation';
-import { eventTitle, pageTitles } from '../content/pages';
+import { eventTitle, pageTitles, pageCanonicalUrl } from '../content/pages';
 
 export default function SiteApp() {
   const [route, setRoute] = useState<SiteRoute>(() => {
@@ -11,6 +11,7 @@ export default function SiteApp() {
   useEffect(() => mountSiteNavigation(setRoute), []);
   useLayoutEffect(() => {
     document.title = route.page === 'inicio' ? eventTitle : `${pageTitles[route.page]} | ${eventTitle}`;
+    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute('href', pageCanonicalUrl(route.page));
     const frame = requestAnimationFrame(() => {
       let id = new URL(route.url).hash.slice(1);
       try { id = decodeURIComponent(id); } catch { /* Um fragmento inválido não impede a navegação. */ }
