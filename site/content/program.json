@@ -19,9 +19,7 @@
         "location": "Ginásio Poliesportivo da UFERSA",
         "locationPending": false,
         "participants": [
-          "Gilmar Mauro - Direção Nacional MST",
-          "Carlos Kalunga",
-          "Cacique Babau",
+          "Cacique Babau (Rosivaldo Ferreira da Silva)",
           "Fabiana Rodrigues de Sousa"
         ]
       },
@@ -40,7 +38,8 @@
         "location": "Auditório Central da UFERSA",
         "locationPending": false,
         "participants": [
-          "Convidada: Juliana Rocha"
+          "Coordenação: Juliana Rocha",
+          "Coordenação: João Victor da Silva Souza - FAPERN/Memorial Paulo Freire"
         ]
       },
       {
@@ -58,12 +57,14 @@
         "location": "Praça do centro da cidade",
         "locationPending": false,
         "participants": [
+          "Leonardo Barchini - Ministro de Estado da Educação",
           "Zara Figueiredo - Secretária da SECADI/MEC",
-          "Fátima Bezerra - Governadora do Estado do Rio Grande do Norte",
-          "Socorro Batista - Secretária de Estado de Educação, do Esporte e do Lazer do Rio Grande do Norte",
-          "Rodrigo Nogueira de Codes - Reitor da UFERSA",
+          "Fátima Bezerra - Governadora do Estado do Rio Grande do Norte (a confirmar)",
+          "Socorro Batista - Secretária de Estado de Educação, do Esporte e do Lazer do Rio Grande do Norte; presidenta do Consed",
+          "Luiz Miguel Martins Garcia - Undime",
+          "Nildo Dias - Vice-reitor da UFERSA",
           "José Arnóbio de Araújo Filho - Reitor do IFRN",
-          "Miguel Pinheiro Neto - prefeito de Angicos"
+          "Miguel Pinheiro Neto - Prefeito de Angicos (a confirmar)"
         ]
       },
       {
@@ -136,12 +137,13 @@
         "location": "Ginásio Poliesportivo da UFERSA",
         "locationPending": false,
         "participants": [
-          "João Pedro Stédile - Direção Nacional MST",
-          "Nita Freire - Educadora Popular, viúva de Paulo Freire",
-          "Fernanda",
+          "Luciano Mendes - UFMG",
+          "Fernanda dos Santos Paulo",
           "Danilo Streck - Coordenador da Cátedra UNESCO de Educação para Cidadania Global e Justiça Socioambiental",
-          "Roberta Pontes - Diretora da UBES",
-          "Mediação: Zara Figueiredo"
+          "Hugo Carmo Silva - UBES",
+          "Maria Cristina Vargas - Coordenação Nacional do MST",
+          "Rita Potyguara (Rita Gomes do Nascimento) - CNE",
+          "Mediação: Erin Fernandes"
         ]
       },
       {
@@ -166,10 +168,9 @@
         "location": "Ginásio Poliesportivo da UFERSA",
         "locationPending": false,
         "participants": [
-          "Sérgio Haddad - Ação Educativa",
-          "Ivoneide Bezerra - Professora IFRN",
-          "Alexandre Schneider",
-          "Pedro Pontual - Diretor de Educação Popular da Secretaria Nacional de Participação Social"
+          "Ivoneide Bezerra - Professora do IFRN",
+          "Allan Souza - UERN",
+          "Mediação: Zara Figueiredo"
         ]
       },
       {
@@ -203,10 +204,11 @@
         "location": "Ginásio Poliesportivo da UFERSA",
         "locationPending": false,
         "participants": [
-          "Mariana Rosa",
-          "Kelli Mafort - Secretária Executiva da Secretaria-Geral da Presidência",
-          "Marlene",
-          "Douglas Belchior - fundador da Uneafro Brasil"
+          "Viviane Sarmento - UFAPE",
+          "Marlene Souza Silva - Fóruns EJA",
+          "Xis (Marcelo dos Santos) - Hip Hop",
+          "Adilson Pereira dos Santos - ABPN",
+          "Mediação: Lorrana Nascimento"
         ]
       },
       {
@@ -223,7 +225,12 @@
         "title": "Cerimônia de encerramento",
         "location": "Praça do centro da cidade",
         "locationPending": false,
-        "participants": []
+        "participants": [
+          "Zara Figueiredo",
+          "1 representante por GT",
+          "Cleber",
+          "Juliana Rocha"
+        ]
       },
       {
         "id": "dia-19-8",

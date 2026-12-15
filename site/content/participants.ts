@@ -20,7 +20,8 @@ const people = new Map<string, { id: string; name: string; role: string; activit
 for (const day of program) {
   for (const activity of day.activities) {
     for (const entry of activity.participants) {
-      const [name, ...role] = entry.replace(/^(Convidada?|Mediação):\s*/i, '').split(' - ');
+      const [name, ...role] = entry.replace(/^(Convidada?|Mediação|Coordenação|Participação):\s*/i, '').split(' - ');
+      if (/^(?:\d+|um|uma) representante\b/i.test(name)) continue;
       const key = normalize(name.trim());
       const existing = people.get(key);
       const occurrence = { id: activity.id, title: activity.title, day: day.day };

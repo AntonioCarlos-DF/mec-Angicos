@@ -21,7 +21,7 @@ npm run build
 npm run preview
 ```
 
-O build gera `dist/` com a página inicial e as páginas `/sobre`, `/programacao`, `/grupos-de-trabalho`, `/comite-cientifico`, `/documento-orientador`, `/inscricoes` e `/informacoes`.
+O build gera `dist/` com a página inicial e as páginas `/sobre`, `/programacao`, `/grupos-de-trabalho`, `/comite-cientifico`, `/inscricoes` e `/informacoes`.
 
 O endereço principal é `https://seminarioeducacaopopular.mec.gov.br/`. As URLs canônicas das páginas e os links dos próximos e-mails usam esse domínio. O domínio deve estar associado à hospedagem do site e liberar acesso às páginas e aos arquivos estáticos; configurar o endereço no código não altera DNS, regras de acesso ou o projeto da Vercel.
 
@@ -103,7 +103,7 @@ RLS e revogações de acesso direto foram conferidos. Os advisors sinalizam a au
 
 ## Documento orientador
 
-A página `/documento-orientador` mostra **Em breve**, sem links de leitura ou download. O usuário esclareceu que `NotaTecnicaAngicosRN.pdf` não é o documento orientador e contém conteúdo de trabalho ainda não final. Por isso, a cópia foi removida de `public/documents/` e `content/participation.json` usa `document: null`. O arquivo original permanece em `../identidadeVisual/angicos/`, fora da área publicada. Não republicar esse PDF como documento orientador. Os testes impedem a publicação acidental de PDFs fora da configuração aprovada.
+A pedido da organização em 15/12/2026, o documento orientador será enviado por e-mail e não será publicado no site. A aba, a rota `/documento-orientador` e o cartão da página inicial foram retirados. O build não gera essa página e o endereço antigo recebe 404. `content/participation.json` permanece com `document: null`. `NotaTecnicaAngicosRN.pdf` continua sendo um material interno, preservado somente nas referências; não republicar esse arquivo como documento orientador.
 
 
 ## Atualização de 09/12/2026: GTs e e-mails no PC
@@ -184,7 +184,7 @@ No momento, não foram fornecidas fotos de participantes entre os materiais de A
 
 ## Exibição simplificada de programação e GTs
 
-A pedido do usuário, a programação pública apresenta horário, título da atividade e local, sem participantes ou mediação, inclusive na impressão. A busca considera somente atividade e local. Na página de GTs, cada item contém apenas número e título, sem expansão, coordenação, local ou texto complementar; a busca usa somente o número e o nome do GT. A lista de opções do formulário mantém os 12 temas. Os documentos originais e os dados de referência foram preservados.
+A partir de 15/12/2026, a programação pública apresenta horário, título, nomes dos participantes, coordenação, mediação e local, inclusive na impressão. A busca considera atividade, participante e local. Os nomes foram atualizados com base em `Programação Angicos.docx.pdf`, fornecido pelo usuário. A página separada de participantes e fotos permanece desativada. Na página de GTs, cada item contém apenas número e título, sem expansão, coordenação, local ou texto complementar; a busca usa somente o número e o nome do GT. A lista de opções do formulário mantém os 12 temas. Os documentos originais e os dados de referência foram preservados.
 
 
 ## Organização obrigatória e aviso de custos
@@ -221,3 +221,10 @@ TypeScript, 18 testes e build passaram. O teste remoto verificou a abertura com 
 Os locais foram conferidos visualmente na página 2 de `FlyerAngicosFinalv5Impressao.pdf`, fornecido pelo usuário na pasta Downloads do Windows. O credenciamento de 17/12, das 8h às 10h, passa para o Auditório do Memorial Paulo Freire; a página Informações e o FAQ também foram corrigidos. Todos os almoços e jantares passam para Centro de Convivência e Restaurante Universitário. Os coffee breaks da tarde ficam no Centro de Convivência; os da manhã e as sessões de GTs ficam nos Locais dos GTs da UFERSA, que incluem salas e auditórios.
 
 Foi incluída a exibição do documentário **A Secadi Voltou!**, em 18/12, das 17h às 18h, no Centro de Convivência. Esse horário coincide com o coffee break no próprio flyer. A programação passa a conter 24 atividades; os identificadores anteriores foram preservados. TypeScript, 23 testes e build passaram. A versão publicada consultada ainda apresentava os locais antigos e não continha o documentário; é necessário publicar o frontend atualizado.
+
+
+## Nomes na programação — 15/12/2026
+
+As composições das mesas e da abertura, a coordenação do filme e a participação no encerramento foram conferidas nas páginas 3 a 5 de `Programação Angicos.docx.pdf`, da pasta Downloads do Windows. Foram mantidos os locais e horários já aprovados e o item único de 18/12, das 17h às 18h, **Coffee break e exibição do documentário: “A SECADI voltou”**. O total continua em 23 atividades. Marcas de trabalho como “ok” e instruções internas não aparecem no site; as indicações expressas de “a confirmar” foram mantidas para os nomes correspondentes.
+
+TypeScript, os 23 testes, build e verificação no navegador passaram: nomes nas atividades e na impressão, busca por participante, celular sem rolagem horizontal e remoção do documento das rotas e dos links públicos. Alterações locais, pendentes de publicação.
