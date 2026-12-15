@@ -31,7 +31,7 @@ O endereço principal é `https://seminarioeducacaopopular.mec.gov.br/`. As URLs
 
 - `content/event.ts`: apresentação e orientações.
 - `content/program.json`: dias, horários, participantes e locais.
-- `content/groups.json`: temas e coordenações dos GTs.
+- `content/groups.json`: temas, ementas recebidas e coordenações de referência dos GTs.
 - `content/committee.json`: composição indicada para o comitê científico.
 - `content/pages.ts`: navegação e títulos.
 - `content/participation.json`: capacidade de 100 vagas confirmadas e configuração do documento orientador.
@@ -184,7 +184,7 @@ No momento, não foram fornecidas fotos de participantes entre os materiais de A
 
 ## Exibição simplificada de programação e GTs
 
-A partir de 15/12/2026, a programação pública apresenta horário, título, nomes dos participantes, coordenação, mediação e local, inclusive na impressão. A busca considera atividade, participante e local. Os nomes foram atualizados com base em `Programação Angicos.docx.pdf`, fornecido pelo usuário. A página separada de participantes e fotos permanece desativada. Na página de GTs, cada item contém apenas número e título, sem expansão, coordenação, local ou texto complementar; a busca usa somente o número e o nome do GT. A lista de opções do formulário mantém os 12 temas. Os documentos originais e os dados de referência foram preservados.
+A partir de 15/12/2026, a programação pública apresenta horário, título, nomes dos participantes, coordenação, mediação e local, inclusive na impressão. A busca considera atividade, participante e local. Os nomes foram atualizados com base em `Programação Angicos.docx.pdf`, fornecido pelo usuário. A página separada de participantes e fotos permanece desativada. Na página de GTs, cada item apresenta número e título, com “Ler ementa” quando há texto fornecido pela organização. Coordenação e local não são exibidos nessa lista; a busca usa somente o número e o nome do GT. A lista de opções do formulário mantém os 12 temas. Os documentos originais e os dados de referência foram preservados.
 
 
 ## Organização obrigatória e aviso de custos
@@ -228,3 +228,10 @@ Foi incluída a exibição do documentário **A Secadi Voltou!**, em 18/12, das 
 As composições das mesas e da abertura, a coordenação do filme e a participação no encerramento foram conferidas nas páginas 3 a 5 de `Programação Angicos.docx.pdf`, da pasta Downloads do Windows. Foram mantidos os locais e horários já aprovados e o item único de 18/12, das 17h às 18h, **Coffee break e exibição do documentário: “A SECADI voltou”**. O total continua em 23 atividades. Marcas de trabalho como “ok” e instruções internas não aparecem no site; as indicações expressas de “a confirmar” foram mantidas para os nomes correspondentes.
 
 TypeScript, os 23 testes, build e verificação no navegador passaram: nomes nas atividades e na impressão, busca por participante, celular sem rolagem horizontal e remoção do documento das rotas e dos links públicos. Alterações locais, pendentes de publicação.
+
+
+## Ementas dos GTs — 15/12/2026
+
+Foram incluídas integralmente as oito ementas enviadas por Carol Diniz para os GTs **2, 3, 4, 5, 6, 7, 11 e 12**, em 18 parágrafos no campo `syllabus` de `content/groups.json`. O GT 2 veio duplicado na mensagem e foi registrado uma única vez. Os títulos dos GTs 3, 7 e 12 seguem o material enviado: **Hip-Hop e Educação Popular**, **Educação Popular e Educação Inclusiva** e **Educação Popular e Racismo Religioso**. Os números dos 12 GTs foram preservados, mantendo as preferências de inscrição associadas aos mesmos grupos.
+
+A opção “Ler ementa” usa expansão nativa acessível por teclado e clique. Os GTs 1, 8, 9 e 10 permanecem sem ementa até o recebimento do texto. Não preencher esses grupos com conteúdo de versões anteriores ou por suposição. TypeScript, 23 testes, build e conferência no navegador passaram, incluindo texto completo, expansão e celular. Alterações locais, pendentes de publicação.

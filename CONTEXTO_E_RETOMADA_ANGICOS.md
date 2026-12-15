@@ -476,3 +476,13 @@ O usuário repassou a orientação de Carol Diniz: o documento orientador será 
 - Lista textual de participantes e responsáveis aparece na atividade, na impressão e na busca. A página de participantes/fotos continua desativada. A lista derivada de participantes reconhece os prefixos de coordenação/participação e não cria uma pessoa fictícia para “1 representante por GT”.
 - Mantidos os ajustes anteriores de locais e horários. Em 14/12, o usuário determinou manter o título da atividade de abertura como **Abertura: “Por um Plano de Desenvolvimento da Educação Popular para a Política Educacional (PDEPoP 2027–2030)”**, alterando somente esse título, sem substituir referências nas outras páginas. Também uniu o documentário ao coffee break de 18/12, 17h às 18h, com o título **Coffee break e exibição do documentário: “A SECADI voltou”**. Não recriar o item separado `dia-18-9`: há 23 atividades.
 - TypeScript, 23 testes e build passaram. Conferência no navegador validou nomes, busca por participante, impressão, celular e remoção das rotas do documento. Nenhum commit, push, deploy ou envio de e-mails nesta etapa.
+
+
+## 25. Ementas recebidas dos GTs — 15/12/2026
+
+O usuário forneceu no chat as ementas dos GTs 2, 3, 4, 5, 6, 7, 11 e 12. Os oito textos foram transcritos integralmente em 18 parágrafos no campo `syllabus` de `site/content/groups.json`, preservando a redação enviada. A repetição do GT 2 na mensagem foi consolidada em uma única ementa.
+
+- A página Grupos de Trabalho oferece “Ler ementa” em cada grupo com texto, usando `<details>` e `<summary>` nativos, com identificação do GT para leitores de tela. Os GTs 1, 8, 9 e 10 não receberam ementa; não inventar textos nem recuperar automaticamente materiais antigos.
+- Títulos ajustados ao envio: GT 3, **Hip-Hop e Educação Popular**; GT 7, **Educação Popular e Educação Inclusiva**; GT 12, **Educação Popular e Racismo Religioso**. Numeração dos 12 GTs preservada. A busca continua usando somente número/título. Coordenações e locais continuam fora da lista pública dos GTs. Esta orientação substitui a apresentação sem expansão histórica para os oito grupos com ementas.
+- TypeScript, os 23 testes e build passaram. A conferência no navegador verificou 12 grupos, oito ementas completas com 18 parágrafos, ausência de duplicação, expansão por teclado/clique, busca pelo título e leitura no celular sem rolagem horizontal.
+- Nenhum commit, push, deploy, mudança no banco ou envio de e-mails nesta etapa. Alterações locais prontas para publicação.

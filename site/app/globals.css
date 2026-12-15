@@ -194,6 +194,11 @@
   .group-heading { display: flex; gap: 30px; align-items: center; padding-block: 24px; }
   .group-number { flex-shrink: 0; display: grid; place-items: center; width: 75px; height: 44px; border: 1px solid #a8191640; color: var(--red); font-size: .9375rem; font-weight: 700; }
   .group h3 { flex: 1; line-height: 1.4; }
+  .group-syllabus { margin: 0 0 24px 105px; max-width: 850px; }
+  .group-syllabus summary { display: inline-flex; align-items: center; gap: 10px; color: var(--red); font-weight: 700; }
+  .group-syllabus summary svg { width: 20px; height: 20px; }
+  .group-syllabus-body { margin-top: 18px; color: var(--muted); }
+  .group-syllabus-body p + p { margin-top: 18px; }
   details[open] > summary > svg { transform: rotate(180deg); }
   .committee-introduction { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; margin-bottom: 42px; }
   .committee-introduction p { color: var(--muted); }
@@ -336,6 +341,7 @@
     .group-heading { gap: 14px; align-items: start; }
     .group-number { width: 55px; height: 36px; font-size: .8125rem; }
     .group h3 { font-size: 1.0625rem; }
+    .group-syllabus { margin-left: 0; }
     .committee-list { grid-template-columns: 1fr; }
     .faq { margin-top: 65px; }
     .faq summary { font-size: 1.0625rem; }

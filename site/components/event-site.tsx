@@ -92,10 +92,10 @@ function WorkingGroups() {
   const filtered = groups.filter(group => search(`GT ${group.number} ${group.title}`).includes(search(query.trim())));
   return <><PageHeading page="grupos-de-trabalho" description="Diferentes experiências, territórios e saberes na construção das políticas educacionais." />
     <section className="section"><div className="container">
-      <div className="groups-introduction"><div><h2>Diálogos que se encontram.</h2><p>Conheça os temas dos Grupos de Trabalho do Seminário.</p></div><a className="button button-outline" href={pageHref('programacao')}>Consultar horários</a></div>
+      <div className="groups-introduction"><div><h2>Diálogos que se encontram.</h2><p>Conheça os temas dos Grupos de Trabalho do Seminário e consulte as ementas disponíveis.</p></div><a className="button button-outline" href={pageHref('programacao')}>Consultar horários</a></div>
       <label className="search-field groups-search"><Search aria-hidden="true" /><span className="sr-only">Buscar grupo de trabalho</span><input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Busque pelo nome ou número do GT" /></label>
       <p className="result-count" aria-live="polite">{filtered.length} grupo(s) de trabalho</p>
-      <div className="groups-list">{filtered.map(group => <article className="group" key={group.number} id={`gt-${group.number}`}><div className="group-heading"><span className="group-number">GT {group.number}</span><h3>{group.title}</h3></div></article>)}</div>
+      <div className="groups-list">{filtered.map(group => <article className="group" key={group.number} id={`gt-${group.number}`}><div className="group-heading"><span className="group-number">GT {group.number}</span><h3>{group.title}</h3></div>{group.syllabus && group.syllabus.length > 0 && <details className="group-syllabus"><summary aria-label={`Ler ementa do GT ${group.number}`}>Ler ementa<ChevronDown aria-hidden="true" /></summary><div className="group-syllabus-body">{group.syllabus.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div></details>}</article>)}</div>
       {filtered.length === 0 && <p className="empty-state">Nenhum grupo encontrado. Experimente outro tema ou número.</p>}
     </div></section></>;
 }
