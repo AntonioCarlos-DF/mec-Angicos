@@ -48,16 +48,16 @@ test('a programação preserva os três dias, as sessões de GT e os locais do f
   assert.ok(activities.every(a => a.location && !a.locationPending));
   assert.equal(activities.find(a => a.id === 'dia-17-1').location, 'Auditório do Memorial Paulo Freire');
   assert.ok(activities.filter(a => ['Almoço', 'Jantar'].includes(a.title)).every(a => a.location === 'Centro de Convivência e Restaurante Universitário'));
-  for (const id of ['dia-17-5', 'dia-18-6', 'dia-19-6']) {
+  for (const id of ['dia-17-5', 'dia-19-6']) {
     assert.equal(activities.find(a => a.id === id).location, 'Centro de Convivência');
   }
   for (const id of ['dia-18-2', 'dia-18-3', 'dia-18-5', 'dia-19-2', 'dia-19-3']) {
     assert.equal(activities.find(a => a.id === id).location, 'Locais dos GTs da UFERSA');
   }
   const documentary = activities.find(a => a.id === 'dia-18-6');
-  assert.equal(documentary.title, 'Coffee break e exibição do documentário: “A SECADI voltou”');
+  assert.equal(documentary.title, 'Exibição do documentário: “A SECADI voltou”');
   assert.equal(documentary.time, '17h às 18h');
-  assert.equal(documentary.location, 'Centro de Convivência');
+  assert.equal(documentary.location, 'Ginásio Poliesportivo da UFERSA');
   assert.equal(activities.filter(a => /exibição do documentário/i.test(a.title)).length, 1);
   assert.equal(activities.find(a => a.id === 'dia-18-8').time, '20h');
   assert.equal(activities.find(a => a.id === 'dia-19-3').time, '11h às 12h30');
