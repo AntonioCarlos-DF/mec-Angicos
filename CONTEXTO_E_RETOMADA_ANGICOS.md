@@ -514,3 +514,14 @@ O usuário solicitou retirar o ministro e Fátima da programação, corrigir a f
 - Conferidos os 24 nomes distintos restantes na programação. Seis ocorrências ainda não têm filiação no próprio item: Cacique Babau e Fabiana Rodrigues de Sousa (17/12, 10h às 12h); Fernanda dos Santos Paulo e mediação de Erin Fernandes (18/12, 18h às 19h30); mediação de Zara Figueiredo (19/12, 8h30 às 10h); mediação de Lorrana Nascimento (19/12, 14h às 16h). Zara já está identificada como Secadi nos demais itens. Não foram atribuídas filiações por suposição. “1 representante por GT” é uma indicação coletiva, excluída da contagem de nomes.
 - Correção mais recente de local do documentário: `dia-18-6`, 18/12, 17h às 18h, **Exibição do documentário: “A SECADI voltou”**, no **Auditório Central da UFERSA**. Não restaurar coffee break nesse título nem os locais anteriores.
 - Os seis testes de conteúdo/rotas e o build passaram. Alterações locais, sem commit, push ou deploy nesta etapa.
+
+
+## 29. Cruzar filiações já existentes antes de apontar pendências — 16/12/2026
+
+O usuário corrigiu a conferência: se um nome se repete no site e já possui filiação em outro item, reutilizar essa informação nas ocorrências sem filiação, em vez de pedir novamente. Conferir programação e comitê antes de relatar pendências.
+
+- Zara Figueiredo foi padronizada em todas as ocorrências da programação como **Secretária da SECADI/MEC**, incluindo a mediação da mesa 3 e o encerramento.
+- Reaproveitadas as informações já existentes no comitê: **Fernanda dos Santos Paulo - UFRGS**, **Mediação: Erin Fernandes - Assessor de Gabinete da SECADI/MEC** e **Mediação: Lorrana Nascimento - SECADI/MEC**. Os nomes abreviados de Erin e Lorrana na agenda correspondem aos nomes completos do comitê do mesmo evento; a grafia da agenda foi preservada.
+- Após o cruzamento, faltam filiações apenas para **Cacique Babau (Rosivaldo Ferreira da Silva)** e **Maria Angélica Paixão Frazão**, ambos na Mesa 1 de 17/12, 10h às 12h. Fabiana já está como **Anped**, Jislaine Maciel como **MST** e Juliana Rocha como **UFERSA/Memorial Paulo Freire**. A lista de seis pendências da seção 28 foi superada.
+- Local mais recente solicitado para `dia-18-6` (**A SECADI voltou**): **Auditório Central da UFERSA**. O filme **Lendo o Mundo** (`dia-17-4`) permanece no **Ginásio Poliesportivo da UFERSA** após a mudança anterior; o novo pedido referente à imagem do documentário alterou somente o documentário.
+- Os seis testes de conteúdo/rotas e o build passaram. Alterações locais, sem commit, push ou deploy nesta etapa.
