@@ -57,7 +57,7 @@ test('a programação preserva os três dias, as sessões de GT e os locais do f
   const documentary = activities.find(a => a.id === 'dia-18-6');
   assert.equal(documentary.title, 'Exibição do documentário: “A SECADI voltou”');
   assert.equal(documentary.time, '17h às 18h');
-  assert.equal(documentary.location, 'Ginásio Poliesportivo da UFERSA');
+  assert.equal(documentary.location, 'Auditório Central da UFERSA');
   assert.equal(activities.filter(a => /exibição do documentário/i.test(a.title)).length, 1);
   assert.equal(activities.find(a => a.id === 'dia-18-8').time, '20h');
   assert.equal(activities.find(a => a.id === 'dia-19-3').time, '11h às 12h30');
