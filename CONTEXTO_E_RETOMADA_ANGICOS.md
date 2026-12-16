@@ -495,3 +495,12 @@ O usuário repassou os textos enviados por Carol Diniz em 15/12, às 22h29, para
 - Títulos conforme o envio: GT 8, **Educação Popular e Direitos Humanos**; GT 10, **Educação Popular e Territórios Quilombolas**. A repetição dos rótulos “Ementas Ementa” no início do GT 8 não integra o corpo da ementa.
 - Total atual: dez GTs com ementa e 22 parágrafos. Faltam somente os textos dos GTs 1 e 9. Isso atualiza a relação de pendências da seção 25.
 - A apresentação usa a expansão “Ler ementa” já existente. Numeração dos GTs e dados de inscrições preservados. Os seis testes de conteúdo/rotas e o build passaram. Nenhum commit, push ou deploy nesta etapa; alterações locais prontas para publicação.
+
+
+## 27. Ementas dos 12 GTs e correções da agenda — 16/12/2026
+
+- Recebidos no chat os textos dos GTs 1 e 9, de Carol Diniz às 9h51. Ambos foram incluídos integralmente em `site/content/groups.json`, em três parágrafos cada. O título do GT 1 agora inclui **nos territórios**. Total atual: todos os 12 GTs com ementa, em 28 parágrafos; não há mais ementas pendentes. Isso atualiza as pendências das seções 25 e 26.
+- A atividade `dia-17-1`, 17/12, 8h às 10h, passa a **Café da manhã de boas vindas e credenciamento dos participantes**, conforme o texto enviado às 11h36. O local continua Auditório do Memorial Paulo Freire. A alteração foi limitada ao item da programação.
+- Retirada **Rita Potyguara (Rita Gomes do Nascimento) - CNE** da mesa de 18/12, conforme solicitado.
+- Atualizado somente o encerramento (`dia-19-7`): **Zara Figueiredo - Secretária da Secadi**, **1 representante por GT**, **Cleber Vieira - Secadi/MEC**, **Juliana Rocha - FAPERN**.
+- Os seis testes de conteúdo/rotas e o build passaram. Nenhum commit, push ou deploy nesta etapa; alterações locais prontas para publicação.

@@ -1,9 +1,14 @@
 [
   {
     "number": 1,
-    "title": "Educação Popular e alfabetização de jovens, adultos e idosos",
+    "title": "Educação Popular e alfabetização de jovens, adultos e idosos nos territórios",
     "capacity": "Entre 60 e 80 pessoas",
-    "coordination": "Fernanda Paulo e Ana Catarina, Liz Fóruns RN"
+    "coordination": "Fernanda Paulo e Ana Catarina, Liz Fóruns RN",
+    "syllabus": [
+      "O Grupo de Trabalho propõe discutir as contribuições da Educação Popular para o fortalecimento das políticas públicas de alfabetização de jovens, adultos e idosos nos territórios. Em diálogo com o legado freireano de Angicos, parte-se dos saberes e das experiências dos sujeitos, dos movimentos sociais, das organizações populares e das instituições públicas, considerando a diversidade dos territórios, a continuidade da escolarização e as práticas de letramento social.",
+      "Em diálogo com o Pacto Nacional pela Superação do Analfabetismo e Qualificação da Educação de Jovens e Adultos, instituído pelo Decreto nº 12.048/2024, o GT discutirá estratégias de fortalecimento da alfabetização na perspectiva da Educação Popular, contemplando a atuação e a formação permanente de educadoras e educadores populares, o mapeamento participativo das comunidades e as possibilidades de oferta itinerante de alfabetização. O debate terá como pressupostos o reconhecimento das especificidades dos sujeitos e territórios, a valorização dos saberes populares e a articulação entre diferentes tempos e espaços educativos, visando à garantia do acesso, da permanência e da continuidade da escolarização.",
+      "Busca-se discutir estratégias político-pedagógicas fundamentadas nos princípios da Educação Popular que contribuam para o enfrentamento das barreiras de acesso, permanência e continuidade da escolarização. Como contribuição ao Plano de Desenvolvimento da Educação Popular (PDEPoP), o GT pretende formular diretrizes que fortaleçam a articulação entre o Estado e as organizações populares na construção de políticas públicas e a territorialização das ofertas educativas, na perspectiva da superação do analfabetismo e da garantia do direito à educação ao longo da vida."
+    ]
   },
   {
     "number": 2,
@@ -81,7 +86,12 @@
     "number": 9,
     "title": "Educação Popular e Territórios Etnoeducacionais (TEEs)",
     "capacity": "Entre 40 e 60 pessoas",
-    "coordination": "Daniela Kaigang e Patrícia Pataxó"
+    "coordination": "Daniela Kaigang e Patrícia Pataxó",
+    "syllabus": [
+      "O Grupo de Trabalho propõe discutir as contribuições da Educação Popular para o fortalecimento das políticas públicas de Educação Escolar Indígena, tendo os Territórios Etnoeducacionais (TEEs) como espaços de articulação, participação social e gestão compartilhada das políticas educacionais. Parte-se do reconhecimento da diversidade étnica, linguística, cultural e territorial dos povos indígenas, de seus processos próprios de aprendizagem, de suas formas de organização coletiva e de suas experiências históricas de luta pelo direito à educação específica, diferenciada, intercultural, bilíngue e multilíngue.",
+      "Em diálogo com as políticas de Educação Escolar Indígena, o GT abordará a formação e a valorização de educadoras e educadores indígenas, a articulação entre os saberes tradicionais e os conhecimentos escolares, a construção de currículos territorializados e o fortalecimento das instâncias de participação e gestão dos Territórios Etnoeducacionais. O debate terá como pressupostos o protagonismo e a autonomia dos povos indígenas, o respeito às suas formas próprias de produção e transmissão de conhecimentos e o reconhecimento dos territórios como espaços de formação, produção de saberes e afirmação das identidades coletivas.",
+      "Como contribuição ao Plano de Desenvolvimento da Educação Popular (PDEPoP), o GT pretende formular diretrizes que fortaleçam a articulação entre o Estado, os povos, as comunidades e as organizações indígenas na construção das políticas públicas educacionais, considerando a territorialização das ações, a participação social e o regime de colaboração entre os entes federativos, na perspectiva da garantia dos direitos educacionais e do fortalecimento da autonomia dos povos indígenas."
+    ]
   },
   {
     "number": 10,

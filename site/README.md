@@ -234,9 +234,16 @@ TypeScript, os 23 testes, build e verificação no navegador passaram: nomes nas
 
 Foram incluídas integralmente as oito ementas enviadas por Carol Diniz para os GTs **2, 3, 4, 5, 6, 7, 11 e 12**, em 18 parágrafos no campo `syllabus` de `content/groups.json`. O GT 2 veio duplicado na mensagem e foi registrado uma única vez. Os títulos dos GTs 3, 7 e 12 seguem o material enviado: **Hip-Hop e Educação Popular**, **Educação Popular e Educação Inclusiva** e **Educação Popular e Racismo Religioso**. Os números dos 12 GTs foram preservados, mantendo as preferências de inscrição associadas aos mesmos grupos.
 
-A opção “Ler ementa” usa expansão nativa acessível por teclado e clique. Após o complemento recebido em 16/12, apenas os GTs 1 e 9 permanecem sem ementa até o recebimento do texto. Não preencher esses grupos com conteúdo de versões anteriores ou por suposição. TypeScript, 23 testes, build e conferência no navegador passaram, incluindo texto completo, expansão e celular. Alterações locais, pendentes de publicação.
+A opção “Ler ementa” usa expansão nativa acessível por teclado e clique. Após os complementos recebidos em 16/12, todos os 12 GTs têm ementa fornecida pela organização. TypeScript, 23 testes, build e conferência no navegador passaram, incluindo texto completo, expansão e celular. Alterações locais, pendentes de publicação.
 
 
 ## Complemento das ementas — 16/12/2026
 
 Incluídas as ementas integrais dos GTs **8 — Educação Popular e Direitos Humanos** e **10 — Educação Popular e Territórios Quilombolas**, conforme o texto repassado de Carol Diniz em 15/12, às 22h29. O título do GT 8 e a grafia do GT 10 foram ajustados ao envio. O texto repetido do GT 12 foi comparado integralmente e já era idêntico ao cadastrado; nenhuma duplicação foi criada. Agora há dez ementas, com 22 parágrafos, e faltam somente os textos dos GTs 1 e 9. Os seis testes de conteúdo/rotas e o build passaram. Alterações locais, pendentes de publicação.
+
+
+## Ementas completas e ajustes na programação — 16/12/2026
+
+Incluídos integralmente os textos dos GTs 1 e 9, recebidos de Carol Diniz às 9h51, em três parágrafos cada. O título do GT 1 passa a **Educação Popular e alfabetização de jovens, adultos e idosos nos territórios**. Agora os 12 GTs têm ementa, com 28 parágrafos no total.
+
+Conforme as correções das 11h36 e 11h42, a atividade de 17/12, das 8h às 10h, passa a **Café da manhã de boas vindas e credenciamento dos participantes**. Rita Potyguara foi retirada da programação de 18/12. No encerramento, os nomes passam a **Zara Figueiredo - Secretária da Secadi**, **Cleber Vieira - Secadi/MEC** e **Juliana Rocha - FAPERN**, mantendo a participação de um representante por GT. Os seis testes de conteúdo/rotas e o build passaram. Alterações locais, pendentes de publicação.
