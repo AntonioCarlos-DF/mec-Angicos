@@ -486,3 +486,12 @@ O usuário forneceu no chat as ementas dos GTs 2, 3, 4, 5, 6, 7, 11 e 12. Os oit
 - Títulos ajustados ao envio: GT 3, **Hip-Hop e Educação Popular**; GT 7, **Educação Popular e Educação Inclusiva**; GT 12, **Educação Popular e Racismo Religioso**. Numeração dos 12 GTs preservada. A busca continua usando somente número/título. Coordenações e locais continuam fora da lista pública dos GTs. Esta orientação substitui a apresentação sem expansão histórica para os oito grupos com ementas.
 - TypeScript, os 23 testes e build passaram. A conferência no navegador verificou 12 grupos, oito ementas completas com 18 parágrafos, ausência de duplicação, expansão por teclado/clique, busca pelo título e leitura no celular sem rolagem horizontal.
 - Nenhum commit, push, deploy, mudança no banco ou envio de e-mails nesta etapa. Alterações locais prontas para publicação.
+
+
+## 26. Complemento das ementas — 16/12/2026
+
+O usuário repassou os textos enviados por Carol Diniz em 15/12, às 22h29, para os GTs 12, 10 e 8. As ementas dos GTs 8 e 10 foram incluídas integralmente no campo `syllabus` de `site/content/groups.json`, em dois parágrafos cada. O texto do GT 12 foi comparado integralmente e é idêntico ao já cadastrado; não foi duplicado ou alterado.
+
+- Títulos conforme o envio: GT 8, **Educação Popular e Direitos Humanos**; GT 10, **Educação Popular e Territórios Quilombolas**. A repetição dos rótulos “Ementas Ementa” no início do GT 8 não integra o corpo da ementa.
+- Total atual: dez GTs com ementa e 22 parágrafos. Faltam somente os textos dos GTs 1 e 9. Isso atualiza a relação de pendências da seção 25.
+- A apresentação usa a expansão “Ler ementa” já existente. Numeração dos GTs e dados de inscrições preservados. Os seis testes de conteúdo/rotas e o build passaram. Nenhum commit, push ou deploy nesta etapa; alterações locais prontas para publicação.

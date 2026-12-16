@@ -69,9 +69,13 @@
   },
   {
     "number": 8,
-    "title": "Educação Popular em Direitos Humanos e valorização da diversidade",
+    "title": "Educação Popular e Direitos Humanos",
     "capacity": "30 pessoas",
-    "coordination": "Ruth Venceremos e Toni Reis, Rede Trans"
+    "coordination": "Ruth Venceremos e Toni Reis, Rede Trans",
+    "syllabus": [
+      "O GT objetiva discutir o papel da educação popular nas políticas educacionais de direitos humanos e valorização da diversidade, considerando suas contribuições para a afirmação das diferenças étnico-raciais, de gênero, sexuais, geracionais e da pessoa com deficiência e para o enfrentamento das violências e discriminações. Parte-se do reconhecimento de que movimentos sociais e organizações populares desenvolvem práticas político-pedagógicas que denunciam violações, protagonizam lutas pela ampliação de direitos e produzem conhecimentos sobre eles, fortalecendo a participação democrática.",
+      "Em diálogo com a Política EducaDH (Portaria MEC nº 587/2026) e com as demais políticas educacionais, o GT busca formular proposições para o PDEPoP que fortaleçam a articulação entre instituições de ensino e sociedade civil, em contextos escolares e não escolares."
+    ]
   },
   {
     "number": 9,
@@ -81,9 +85,13 @@
   },
   {
     "number": 10,
-    "title": "Educação Popular e territórios quilombolas",
+    "title": "Educação Popular e Territórios Quilombolas",
     "capacity": "Entre 40 e 60 pessoas",
-    "coordination": "Joana Silva (Bispo) e Shirley e Aécio"
+    "coordination": "Joana Silva (Bispo) e Shirley e Aécio",
+    "syllabus": [
+      "O Grupo de Trabalho propõe discutir a articulação entre a Educação Popular e a Educação Escolar Quilombola, reconhecendo os territórios quilombolas como espaços históricos de resistência, organização coletiva, produção de conhecimentos e afirmação de identidades. Parte-se da compreensão da ancestralidade, da memória coletiva, da oralidade, do trabalho, da cultura e da territorialidade como dimensões constitutivas dos processos educativos quilombolas. O debate contemplará a relação indissociável entre o direito ao território e o direito à educação, considerando os desafios históricos decorrentes do racismo estrutural, institucional e epistêmico, bem como as contribuições das comunidades quilombolas para a construção de práticas educativas emancipatórias e antirracistas.",
+      "À luz dos princípios da Educação Popular e em diálogo com as Diretrizes Curriculares Nacionais para a Educação Escolar Quilombola e com a Política Nacional de Equidade, Educação para as Relações Étnico-Raciais e Educação Escolar Quilombola (PNEERQ), o GT discutirá a formação inicial e continuada de educadores, a construção de currículos e materiais didático-pedagógicos contextualizados, a valorização dos saberes tradicionais e o protagonismo das comunidades, lideranças, mestras e mestres quilombolas nos processos educativos escolares e não escolares. Serão abordadas as condições de acesso, permanência e qualidade da educação nos territórios, bem como a articulação entre comunidades quilombolas, movimentos sociais, redes públicas de ensino, universidades e institutos federais. O GT buscará formular proposições para o Plano de Desenvolvimento da Educação Popular (PDEPoP), na perspectiva do fortalecimento das políticas públicas educacionais, da autonomia das comunidades, da justiça territorial e da garantia do direito à educação."
+    ]
   },
   {
     "number": 11,
