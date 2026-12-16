@@ -504,3 +504,13 @@ O usuário repassou os textos enviados por Carol Diniz em 15/12, às 22h29, para
 - Retirada **Rita Potyguara (Rita Gomes do Nascimento) - CNE** da mesa de 18/12, conforme solicitado.
 - Atualizado somente o encerramento (`dia-19-7`): **Zara Figueiredo - Secretária da Secadi**, **1 representante por GT**, **Cleber Vieira - Secadi/MEC**, **Juliana Rocha - FAPERN**.
 - Os seis testes de conteúdo/rotas e o build passaram. Nenhum commit, push ou deploy nesta etapa; alterações locais prontas para publicação.
+
+
+## 28. Filiações e retirada de nomes da abertura — 16/12/2026
+
+O usuário solicitou retirar o ministro e Fátima da programação, corrigir a filiação de Juliana e informar os demais nomes sem filiação para que a organização forneça o texto.
+
+- Removidos Leonardo Barchini e Fátima Bezerra da composição de abertura. Juliana Rocha agora aparece como **UFERSA/Memorial Paulo Freire** tanto na coordenação do filme quanto no encerramento, substituindo a filiação FAPERN anteriormente indicada no encerramento.
+- Conferidos os 24 nomes distintos restantes na programação. Seis ocorrências ainda não têm filiação no próprio item: Cacique Babau e Fabiana Rodrigues de Sousa (17/12, 10h às 12h); Fernanda dos Santos Paulo e mediação de Erin Fernandes (18/12, 18h às 19h30); mediação de Zara Figueiredo (19/12, 8h30 às 10h); mediação de Lorrana Nascimento (19/12, 14h às 16h). Zara já está identificada como Secadi nos demais itens. Não foram atribuídas filiações por suposição. “1 representante por GT” é uma indicação coletiva, excluída da contagem de nomes.
+- Correção mais recente de local do documentário: `dia-18-6`, 18/12, 17h às 18h, **Exibição do documentário: “A SECADI voltou”**, no **Auditório Central da UFERSA**. Não restaurar coffee break nesse título nem os locais anteriores.
+- Os seis testes de conteúdo/rotas e o build passaram. Alterações locais, sem commit, push ou deploy nesta etapa.
