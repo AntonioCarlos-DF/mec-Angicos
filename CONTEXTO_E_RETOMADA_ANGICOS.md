@@ -558,3 +558,11 @@ Conforme a mensagem repassada pelo usuário, a filiação de **Hugo Carmo Silva*
 O usuário esclareceu que o horário correto do café é **9h às 10h**. Atualizado o início da atividade `dia-17-1` (Café da manhã de boas vindas e credenciamento dos participantes), preservando o encerramento às 10h. As referências ao mesmo credenciamento na página inicial e em Informações foram sincronizadas para 9h às 10h. Esta orientação substitui a interpretação anterior de início às 8h.
 
 - Os seis testes de conteúdo/rotas e o build passaram. Alteração local pronta para publicação, sem commit, push ou deploy.
+
+
+## 34. Pastas do Google Drive por dia na programação — 17/12/2026
+
+O usuário forneceu os links das três subpastas e pediu publicar cada um no respectivo dia da programação. Cada dia em `site/content/program.json` agora contém `driveFolderUrl`, com a URL exata fornecida: dia 17, pasta `1XNIhOzskqRk6IXOtsZeWFO2sVBZi6sPr`; dia 18, `193WHqL-DfA9o81wSrXXv42GVBFdHvkSY`; dia 19, `1749u-l8KaE3BPLXUG1Q2GYrs0dBRWYGv`. Todas preservam `?usp=drive_link`.
+
+- O link “Pasta do dia … no Google Drive” aparece logo após o título do dia, tanto nas abas quanto nos resultados da busca e na impressão. Abre em nova aba, com identificação acessível. O conteúdo das pastas não foi presumido nem suas permissões alteradas.
+- TypeScript, os seis testes de conteúdo/rotas e build passaram. Alteração local pronta para publicação, sem commit, push ou deploy.

@@ -181,6 +181,7 @@
   .day-tabs button[aria-selected=true] { background: var(--red); border-bottom-color: var(--red); color: white; }
   .agenda-day-title { font-size: 1.6rem; padding-block: 42px 25px; }
   .agenda-day-title span { display: inline-block; margin-left: 12px; font-size: 1rem; color: var(--muted); font-weight: 400; }
+  .agenda-day-folder { margin-bottom: 25px; }
   .activity-list { list-style: none; padding: 0; }
   .activity { display: grid; grid-template-columns: 150px 1fr; gap: 32px; border-top: 1px solid var(--line); padding-block: 28px; }
   .activity-time { color: var(--red); font-weight: 700; font-size: 1rem; }
