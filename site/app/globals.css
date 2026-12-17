@@ -54,6 +54,12 @@
   .hero-intro { font-size: 1rem; line-height: 1.7; margin-top: 20px; max-width: 510px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; margin-top: 28px; }
   .hero-art img { width: 100%; }
+  .whatsapp-section { border-bottom: 1px solid var(--line); padding-block: 40px; }
+  .whatsapp-invitation { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 28px 48px; text-align: center; }
+  .whatsapp-invitation h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
+  .whatsapp-invitation h2 span { display: block; margin-top: 12px; font-size: 1rem; font-weight: 400; color: var(--muted); }
+  .whatsapp-invitation a { display: block; max-width: 100%; }
+  .whatsapp-invitation img { display: block; width: 240px; max-width: 100%; height: auto; }
   .woven-band { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); background: var(--red); }
   .woven-band img { width: 100%; height: auto; }
   .intro-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 95px; }

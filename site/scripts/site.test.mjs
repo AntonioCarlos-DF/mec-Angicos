@@ -84,7 +84,7 @@ test('a identidade pública contém apenas os materiais de Angicos e seus arquiv
   const images = await readdir(new URL('public/images', root));
   assert.deepEqual(images, ['angicos']);
   const names = await readdir(new URL('public/images/angicos', root));
-  assert.equal(names.filter(name => name.endsWith('.svg')).length, 16);
+  assert.equal(names.filter(name => /^ElementosAngicos-\d+\.svg$/.test(name)).length, 16);
   for (const name of ['regua-logos.png', 'regua-logos-transparente.png']) await access(new URL(`public/images/angicos/${name}`, root));
   const html = await readFile(new URL('index.html', root), 'utf8');
   assert.ok(html.includes(`<title>${eventTitle}</title>`));

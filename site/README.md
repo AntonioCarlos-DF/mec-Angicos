@@ -247,3 +247,12 @@ Incluídas as ementas integrais dos GTs **8 — Educação Popular e Direitos Hu
 Incluídos integralmente os textos dos GTs 1 e 9, recebidos de Carol Diniz às 9h51, em três parágrafos cada. O título do GT 1 passa a **Educação Popular e alfabetização de jovens, adultos e idosos nos territórios**. Agora os 12 GTs têm ementa, com 28 parágrafos no total.
 
 Conforme as correções das 11h36 e 11h42, a atividade de 17/12, das 8h às 10h, passa a **Café da manhã de boas vindas e credenciamento dos participantes**. Rita Potyguara foi retirada da programação de 18/12. No encerramento, os nomes passam a **Zara Figueiredo - Secretária da Secadi**, **Cleber Vieira - Secadi/MEC** e **Juliana Rocha - FAPERN**, mantendo a participação de um representante por GT. Os seis testes de conteúdo/rotas e o build passaram. Alterações locais, pendentes de publicação.
+
+
+## Grupo oficial de WhatsApp e filiações completas — 16/12/2026
+
+A página inicial mostra o QR code do grupo **Angicos — Informes**, logo abaixo da abertura. O código também é um link clicável, com identificação acessível e abertura em nova aba para acesso pelo celular. O endereço e o caminho da imagem ficam em `event.whatsappGroup`, em `content/event.ts`; o SVG local é `public/images/angicos/whatsapp-informes.svg`. Foi gerado a partir do link fornecido pelo usuário e decodificado independentemente para confirmar o endereço completo, incluindo os parâmetros. Não depende de serviços externos para renderizar o QR code.
+
+Concluídas as filiações da Mesa 1: **Cacique Babau (Rosivaldo Ferreira da Silva) - Liderança indígena do povo Tupinambá de Olivença** e **Mediação: Maria Angélica Paixão Frazão - Secadi/MEC**. A conferência das entradas nominais da programação não encontrou outras ocorrências sem filiação; a indicação coletiva de um representante por GT não conta como nome individual.
+
+TypeScript, os 23 testes e build passaram. A conferência no navegador validou o SVG servido na página e o conteúdo decodificado, o link acessível por teclado, a apresentação em computador/celular e as duas filiações. Nenhuma mensagem foi enviada nem houve entrada no grupo durante os testes. Alterações locais, pendentes de publicação.

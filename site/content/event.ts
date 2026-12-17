@@ -7,6 +7,10 @@ export const event = {
   date: '17 a 19 de dezembro de 2026',
   city: 'Angicos, Rio Grande do Norte',
   organizer: 'Ministério da Educação · Secadi',
+  whatsappGroup: {
+    url: 'https://chat.whatsapp.com/DGK108Ts15l47EEshjRnir?s=qt&p=a&iam=2',
+    qrCode: '/images/angicos/whatsapp-informes.svg',
+  },
   introduction: 'Movimentos sociais, educadores populares, pesquisadores e gestores públicos se encontram em Angicos para discutir os caminhos da Educação Popular nas políticas educacionais.',
   presentation: [
     'Promovido pelo Ministério da Educação, por meio da Secretaria de Educação Continuada, Alfabetização de Jovens e Adultos, Diversidade e Inclusão (Secadi), o Seminário acontece em Angicos (RN), município que ocupa um lugar singular na história da educação popular brasileira, especialmente pela experiência de alfabetização desenvolvida por Paulo Freire em 1963.',
