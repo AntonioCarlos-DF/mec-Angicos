@@ -525,3 +525,22 @@ O usuário corrigiu a conferência: se um nome se repete no site e já possui fi
 - Após o cruzamento, faltam filiações apenas para **Cacique Babau (Rosivaldo Ferreira da Silva)** e **Maria Angélica Paixão Frazão**, ambos na Mesa 1 de 17/12, 10h às 12h. Fabiana já está como **Anped**, Jislaine Maciel como **MST** e Juliana Rocha como **UFERSA/Memorial Paulo Freire**. A lista de seis pendências da seção 28 foi superada.
 - Local mais recente solicitado para `dia-18-6` (**A SECADI voltou**): **Auditório Central da UFERSA**. O filme **Lendo o Mundo** (`dia-17-4`) permanece no **Ginásio Poliesportivo da UFERSA** após a mudança anterior; o novo pedido referente à imagem do documentário alterou somente o documentário.
 - Os seis testes de conteúdo/rotas e o build passaram. Alterações locais, sem commit, push ou deploy nesta etapa.
+
+
+## 30. QR code do grupo e últimas filiações — 16/12/2026
+
+O usuário informou as filiações restantes e pediu colocar na página inicial o QR code do grupo oficial, conforme mensagem de Carol Diniz às 19h59.
+
+- Mesa 1: **Cacique Babau (Rosivaldo Ferreira da Silva) - Liderança indígena do povo Tupinambá de Olivença**; **Mediação: Maria Angélica Paixão Frazão - Secadi/MEC**. Com essas informações, todas as entradas nominais da programação têm filiação. A indicação coletiva de um representante por GT é preservada sem inventar uma pessoa. Não continuar relatando Babau ou Maria como pendentes.
+- Link fornecido: `https://chat.whatsapp.com/DGK108Ts15l47EEshjRnir?s=qt&p=a&iam=2`. A página inicial apresenta o QR code clicável sob a abertura, com o título **Angicos — Informes** e a identificação **Grupo oficial no WhatsApp**. Não foi reproduzido o anúncio longo.
+- A configuração fica em `event.whatsappGroup`, em `site/content/event.ts`. SVG estático local em `site/public/images/angicos/whatsapp-informes.svg`, gerado deterministicamente com margem branca e correção de erros, validado com decodificação independente. O QR code e o link clicável contêm exatamente o endereço informado.
+- TypeScript, 23 testes e build passaram. Verificação no navegador confirmou decodificação do SVG efetivamente servido, foco pelo teclado, dimensões em computador/celular e as filiações. Não houve navegação para o grupo, envio de mensagens, commit, push ou deploy. Alterações locais prontas para publicação.
+
+
+## 31. Inscrições ocultadas e formulário retirado do site — 16/12/2026
+
+O usuário pediu ocultar e desativar a parte das inscrições. Retirados o item do menu, o botão da abertura, o cartão de vagas/fila de espera e a pergunta do FAQ que direcionava ao formulário. O botão principal da abertura passa a levar à programação.
+
+- A rota `/inscricoes`, sua variante HTML e o acesso portátil por `?pagina=inscricoes` foram desativados; o build não gera `inscricoes.html` nem inclui o formulário ou chamadas às RPCs de inscrição no JavaScript publicado.
+- Código do formulário e da integração preservado para eventual retomada. Nenhuma alteração nas RPCs ou nos registros do Supabase; o bloqueio desta etapa se aplica ao acesso pelo site atualizado.
+- TypeScript, os 23 testes e build passaram, incluindo a verificação das rotas desativadas. Alteração local pronta para publicação, sem commit, push, deploy ou envio de e-mails.

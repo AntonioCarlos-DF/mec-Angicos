@@ -9,10 +9,12 @@ import { participants, participantPhotos } from '../content/participants.ts';
 const root = new URL('../', import.meta.url);
 
 test('páginas de Angicos aceitam acesso direto, links portáteis e URLs HTML canônicas', () => {
-  for (const path of ['/participantes', '/participantes.html', '/palestrantes', '/documento-orientador', '/documento-orientador.html']) {
+  for (const path of ['/participantes', '/participantes.html', '/palestrantes', '/documento-orientador', '/documento-orientador.html', '/inscricoes', '/inscricoes/', '/inscricoes.html']) {
     assert.equal(pageFromUrl(new URL(path, 'https://example.test')), null);
     assert.equal(staticPageRoute(new URL(path, 'https://example.test')), null);
   }
+  assert.equal(pageFromUrl(new URL('https://example.test/?pagina=inscricoes')), null);
+  assert.equal(pageFromUrl(new URL('file:///tmp/index.html?pagina=inscricoes')), null);
   for (const page of sitePages) {
     const path = page === 'inicio' ? '/' : `/${page}`;
     assert.equal(pageFromUrl(new URL(path, 'https://example.test')), page);

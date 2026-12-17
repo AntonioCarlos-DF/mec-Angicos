@@ -21,7 +21,9 @@ npm run build
 npm run preview
 ```
 
-O build gera `dist/` com a página inicial e as páginas `/sobre`, `/programacao`, `/grupos-de-trabalho`, `/comite-cientifico`, `/inscricoes` e `/informacoes`.
+O build gera `dist/` com a página inicial e as páginas `/sobre`, `/programacao`, `/grupos-de-trabalho`, `/comite-cientifico` e `/informacoes`.
+
+As inscrições foram ocultadas e o formulário foi desativado no site em 16/12/2026: menu, chamadas na página inicial e orientação no FAQ foram retirados. A rota `/inscricoes` e suas variantes deixam de exibir o formulário e retornam 404. O código de integração e os registros existentes no Supabase foram preservados; esta alteração não modifica as RPCs do banco. É necessário publicar o novo build para atualizar o site no ar.
 
 O endereço principal é `https://seminarioeducacaopopular.mec.gov.br/`. As URLs canônicas das páginas e os links dos próximos e-mails usam esse domínio. O domínio deve estar associado à hospedagem do site e liberar acesso às páginas e aos arquivos estáticos; configurar o endereço no código não altera DNS, regras de acesso ou o projeto da Vercel.
 
