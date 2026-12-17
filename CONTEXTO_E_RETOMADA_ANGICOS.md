@@ -544,3 +544,17 @@ O usuário pediu ocultar e desativar a parte das inscrições. Retirados o item 
 - A rota `/inscricoes`, sua variante HTML e o acesso portátil por `?pagina=inscricoes` foram desativados; o build não gera `inscricoes.html` nem inclui o formulário ou chamadas às RPCs de inscrição no JavaScript publicado.
 - Código do formulário e da integração preservado para eventual retomada. Nenhuma alteração nas RPCs ou nos registros do Supabase; o bloqueio desta etapa se aplica ao acesso pelo site atualizado.
 - TypeScript, os 23 testes e build passaram, incluindo a verificação das rotas desativadas. Alteração local pronta para publicação, sem commit, push, deploy ou envio de e-mails.
+
+
+## 32. Filiação de Hugo Carmo Silva — 17/12/2026
+
+Conforme a mensagem repassada pelo usuário, a filiação de **Hugo Carmo Silva** na Mesa temática 2, em 18/12, foi alterada de **UBES** para **UFF**. A programação passa a mostrar **Hugo Carmo Silva - UFF**. Não foram encontradas outras ocorrências do nome ou de UBES nos conteúdos e componentes do site.
+
+- Testes de conteúdo/rotas e build passaram. Alteração local pronta para publicação, sem commit, push ou deploy.
+
+
+## 33. Café e credenciamento das 9h às 10h — 17/12/2026
+
+O usuário esclareceu que o horário correto do café é **9h às 10h**. Atualizado o início da atividade `dia-17-1` (Café da manhã de boas vindas e credenciamento dos participantes), preservando o encerramento às 10h. As referências ao mesmo credenciamento na página inicial e em Informações foram sincronizadas para 9h às 10h. Esta orientação substitui a interpretação anterior de início às 8h.
+
+- Os seis testes de conteúdo/rotas e o build passaram. Alteração local pronta para publicação, sem commit, push ou deploy.
