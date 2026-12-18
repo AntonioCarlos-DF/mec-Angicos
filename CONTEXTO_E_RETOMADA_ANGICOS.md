@@ -566,3 +566,18 @@ O usuário forneceu os links das três subpastas e pediu publicar cada um no res
 
 - O link “Pasta do dia … no Google Drive” aparece logo após o título do dia, tanto nas abas quanto nos resultados da busca e na impressão. Abre em nova aba, com identificação acessível. O conteúdo das pastas não foi presumido nem suas permissões alteradas.
 - TypeScript, os seis testes de conteúdo/rotas e build passaram. Alteração local pronta para publicação, sem commit, push ou deploy.
+
+
+## 35. Mesa de 19/12 e identificação das fotos — 18/12/2026
+
+Conforme a mensagem de Carol Diniz repassada pelo usuário, na Mesa temática 3 de 19/12 (`dia-19-1`, 8h30 às 10h), Ivoneide Bezerra foi substituída por **Danilo Streck - Coordenador da Cátedra UNESCO de Educação para Cidadania Global e Justiça Socioambiental**. Incluído também **Cacique Babau (Rosivaldo Ferreira da Silva) - Liderança indígena do povo Tupinambá de Olivença**, reaproveitando a filiação já existente na programação. Allan Souza e a mediação de Zara Figueiredo permanecem nessa mesa.
+
+- Os links dos três dias agora mostram **Fotos do dia 17**, **Fotos do dia 18** e **Fotos do dia 19**, nas abas, nos resultados da busca e na impressão. As URLs das pastas permanecem as fornecidas pelo usuário.
+- TypeScript, os seis testes de conteúdo/rotas e build passaram. Alteração local pronta para publicação, sem commit, push ou deploy.
+
+
+## 36. Documentário no Ginásio Poliesportivo da UFERSA — 18/12/2026
+
+O usuário pediu alterar o local do documentário **A SECADI voltou** (`dia-18-6`) para **Ginásio Poliesportivo da UFERSA**, substituindo Auditório Central da UFERSA. O horário segue 18/12, das 17h às 18h. Esta é a orientação atual para o local do documentário e substitui as indicações anteriores.
+
+- Atualizados o conteúdo da programação e a expectativa do teste existente. Os seis testes de conteúdo/rotas e build passaram. Alteração local pronta para publicação, sem commit, push ou deploy.

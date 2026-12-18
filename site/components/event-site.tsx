@@ -81,7 +81,7 @@ function Program() {
 }
 
 function DayFolderLink({ day }: { day: typeof program[number] }) {
-  return <p className="agenda-day-folder"><a className="text-link red" href={day.driveFolderUrl} target="_blank" rel="noopener noreferrer">Pasta do dia {day.day} no Google Drive<span className="sr-only"> (abre em uma nova aba)</span></a></p>;
+  return <p className="agenda-day-folder"><a className="text-link red" href={day.driveFolderUrl} target="_blank" rel="noopener noreferrer">Fotos do dia {day.day}<span className="sr-only"> (abre em uma nova aba)</span></a></p>;
 }
 
 function ActivityList({ activities, print = false }: { activities: typeof program[number]['activities']; print?: boolean }) {
