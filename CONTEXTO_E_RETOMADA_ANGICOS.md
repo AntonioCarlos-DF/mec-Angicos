@@ -581,3 +581,11 @@ Conforme a mensagem de Carol Diniz repassada pelo usuário, na Mesa temática 3 
 O usuário pediu alterar o local do documentário **A SECADI voltou** (`dia-18-6`) para **Ginásio Poliesportivo da UFERSA**, substituindo Auditório Central da UFERSA. O horário segue 18/12, das 17h às 18h. Esta é a orientação atual para o local do documentário e substitui as indicações anteriores.
 
 - Atualizados o conteúdo da programação e a expectativa do teste existente. Os seis testes de conteúdo/rotas e build passaram. Alteração local pronta para publicação, sem commit, push ou deploy.
+
+
+## 37. Joana Maria na mesa das 14h e encerramento no ginásio — 19/12/2026
+
+Conforme as mensagens de Carol Diniz repassadas pelo usuário, **Marlene Souza Silva - Fóruns EJA** foi substituída por **Joana Maria - educadora, liderança quilombola e filha de Nêgo Bispo** na Mesa temática 4 (`dia-19-5`, 19/12, das 14h às 16h).
+
+- A cerimônia de encerramento (`dia-19-7`, 19/12, das 17h30 às 19h) passa da praça do centro da cidade para **Ginásio Poliesportivo da UFERSA**. A página Informações foi sincronizada e deixou de associar o encerramento à praça. Participantes e horário do encerramento preservados.
+- TypeScript, os seis testes de conteúdo/rotas e build passaram. Alterações locais prontas para publicação, sem commit, push ou deploy.
